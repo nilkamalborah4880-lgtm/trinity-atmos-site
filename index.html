@@ -1009,7 +1009,7 @@ window.V3ok=true;
   const msg=['Hello Trinity Projects, please share the latest price list for Trinity Atmos.','Name: '+n,'Phone: '+d,'Flat type: '+t].join('\n');
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');c.classList.add('done')});
  const tour=document.getElementById('tourSec');let q=0;addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=tour&&tour.getBoundingClientRect();k.classList.toggle('off',!!r&&r.top<innerHeight&&r.bottom>0)})},{passive:true});
- if(!ss.get())auto=setTimeout(function t(){if(document.body.classList.contains('locked')||document.hidden){auto=setTimeout(t,6000);return}open()},20000);
+ if(!ss.get()){const t=()=>{if(document.body.classList.contains('locked')||document.hidden){auto=setTimeout(t,3000);return}open()};const go=()=>{auto=setTimeout(t,1200)};document.readyState==='complete'?go():addEventListener('load',go,{once:true})}
 }
 </script>
 </body>
