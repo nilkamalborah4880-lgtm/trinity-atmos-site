@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trinity Atmos · Premium 3 &amp; 4 BHK Homes, Beltola, Guwahati</title>
+<link rel="preload" as="image" href="hero2.webp" type="image/webp" fetchpriority="high">
+<meta name="claude:search" content="A real-estate showcase website for a two-block residential project in Guwahati. Visitors hover or tap a floor on a night render of the building to see the 3 or 4 BHK homes on it, then open a 3D floor plan and walk through the rooms. Below are figures, residences, amenities, a gallery, a location map with distances and a site-visit form. Dark navy with teal and warm gold accents, like a luxury property launch site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed, expensive, unhurried — a sales gallery at dusk.
+   IDEA: the building is the navigation: pick a floor, the floor slides out, you walk in.
+   PICTURE: a drawn bayfront tower at blue hour; a 3D cut-away residence; eye-level room views.
+   COLOUR and TYPE: night navy, warm window gold, one signal blue for hotspots; Cormorant + Jost.
+   LAYOUT: full-screen experience first, then residences, amenities, tour request, footer. */
+:root{color-scheme:dark;--bg:#0a1120;--bg2:#0f182b;--ink:#ece6da;--mute:#9aa3b5;--line:rgba(236,230,218,.14);--gold:#d2ad72;--blue:#1fa9a3;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:300;overflow-x:clip}
+body.locked{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:18px max(3vw,16px);background:linear-gradient(rgba(6,12,26,.55),transparent)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:30px;height:30px;border:1px solid rgba(236,230,218,.7);display:grid;place-items:center;font:500 16px var(--serif)}
+.word{font:500 17px var(--serif);letter-spacing:.32em}
+.loc{font-size:11px;color:var(--mute);letter-spacing:.16em;padding-left:12px;border-left:1px solid var(--line)}
+.nav{margin-left:auto;display:flex;gap:26px;align-items:center}
+.nav a{color:rgba(236,230,218,.78);text-decoration:none;font-size:12px;letter-spacing:.14em}
+.nav a:hover{color:#fff}
+.cta{background:#f4efe6;color:#0a1120;border:0;padding:10px 16px;font-size:12px;letter-spacing:.14em;font-weight:500}
+.cta:hover{background:#fff}
+@media(max-width:820px){.nav a,.loc{display:none}.word{font-size:15px;letter-spacing:.24em}}
+</style>
+<header class="hdr">
+  <a class="logo" href="#top" id="homeLink"><span class="mark">T</span><span class="word">TRINITY ATMOS</span><span class="loc">BYE LANE-3 · BELTOLA · GUWAHATI</span></a>
+  <nav class="nav">
+    <a href="#residences">RESIDENCES</a><a href="#plans">PLANS</a><a href="#location">LOCATION</a>
+    <a href="#" id="navPent">PENTHOUSES</a><a href="#gallery">GALLERY</a>
+    <a href="#amenities">AMENITIES</a>
+    <button class="cta" data-tour>SITE VISIT</button>
+  </nav>
+</header>
+
+<style>
+.exp{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#0b1a3d}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.view.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+#tower{opacity:1;visibility:visible}
+.tw{position:absolute;inset:0;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-size:500% 500%;mask-size:500% 500%;transition:transform 1.25s cubic-bezier(.6,0,.2,1),filter 1.25s,-webkit-mask-size 1.2s ease,mask-size 1.2s ease}
+.tw svg{width:100%;height:100%;display:block}
+.tw.zoom{filter:blur(10px) brightness(.75);opacity:.0;transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter .9s ease .15s,opacity .7s ease .35s}
+.hit{fill:transparent;cursor:pointer}
+.tip{position:absolute;z-index:5;display:none;align-items:center;gap:16px;background:rgba(10,17,32,.92);border:1px solid var(--line);padding:14px 18px;min-width:250px;backdrop-filter:blur(6px);transform:translateY(-50%)}
+.tip.show{display:flex}.tip.lft{transform:translate(-100%,-50%)}.hint{text-shadow:0 1px 8px #000}
+.tip .fl small{display:block;font-size:9px;letter-spacing:.2em;color:var(--mute)}
+.tip .fl b{font:500 40px/1 var(--serif)}
+.tip h4{margin:0;font:500 19px var(--serif)}
+.tip p{margin:2px 0 6px;font-size:11px;color:var(--mute)}
+.chip{display:inline-block;font-size:9.5px;letter-spacing:.14em;padding:3px 7px;border:1px solid rgba(236,230,218,.35)}
+.chip.sold{color:var(--mute)}
+.tip .go{display:none;margin-top:8px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);padding:2px 0;font-size:11px;letter-spacing:.14em}
+@media(pointer:coarse){.tip .go{display:block}}
+.herot .hint{display:inline-flex;gap:10px;align-items:center;color:rgba(236,230,218,.85)}
+.hint i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(61,123,240,.7);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(61,123,240,0)}}
+.fine{position:absolute;right:max(3vw,16px);top:76px;font-size:11px;color:rgba(236,230,218,.6);text-shadow:0 1px 6px #000;pointer-events:none}#tower::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(110px,24vh,230px);background:linear-gradient(rgba(10,17,32,0),rgba(10,17,32,.08) 18%,rgba(10,17,32,.26) 36%,rgba(10,17,32,.52) 55%,rgba(10,17,32,.78) 74%,rgba(10,17,32,.94) 88%,#0a1120);pointer-events:none;z-index:3}.scrollcue{z-index:4}#tower::before{content:"";position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(#0a1120,rgba(10,17,32,.55) 45%,rgba(10,17,32,0));pointer-events:none;z-index:3}
+.mpick{display:none}
+@media(max-aspect-ratio:4/3){
+#tower{--pk:0px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;bottom:0;overscroll-behavior-x:contain}#tower::-webkit-scrollbar{display:none}
+#tower.view{inset:0}#tower::after{height:0}#tower::before{display:none}.exp::before{content:"";position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(#0a1120,rgba(10,17,32,.55) 45%,rgba(10,17,32,0));pointer-events:none;z-index:4}body.locked .exp::before{opacity:0}
+.tw{right:auto;width:calc(max(100svh,560px)*1.3333)}
+.herot{top:64px}.herot small{display:none}.herot h1{font-size:28px}.herot p{font-size:10.5px}
+.herot .hint,.fine,.scrollcue,.tip{display:none!important}
+.mpick{display:block;position:absolute;left:0;right:0;bottom:0;padding:70px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(8,13,26,0),rgba(8,13,26,.55) 32%,rgba(8,13,26,.82) 70%,rgba(8,13,26,.92));z-index:6;transition:opacity .5s;pointer-events:none}.mpick>*{pointer-events:auto}
+body.locked .mpick{opacity:0;pointer-events:none;transition:opacity .4s ease .55s}
+.mpick::before{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{height:44px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:12px;letter-spacing:.12em}
+.seg button[aria-pressed=true]{background:#f4efe6;color:#0a1120;border-color:#f4efe6}
+.flc button:disabled{opacity:.25}.flc button[data-mf=PH]{font:500 13px var(--sans);letter-spacing:.1em}
+.flc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0}
+.flc button{height:42px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 18px var(--serif)}
+.flc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.mi{display:flex;align-items:center;gap:10px;min-height:44px}
+.mi p{flex:1;margin:0;font-size:12.5px;line-height:1.35;color:#c4c8d2}.mi p b{display:block;color:var(--ink);font:500 17px var(--serif)}
+.mi .cta{padding:12px 16px;white-space:nowrap;border-radius:12px}.mi .cta:disabled{opacity:.35}
+}
+body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:absolute;left:50%;top:clamp(70px,11vh,120px);translate:-50% 0;text-align:center;pointer-events:none;width:min(92vw,720px)}.herot small{font-size:10.5px;letter-spacing:.24em;color:#9fd8d3}.herot h1{margin:8px 0 4px;font:500 clamp(30px,4.2vw,54px)/1.05 var(--serif)}.herot p{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,230,218,.7)}@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}#sv image{animation:kb 9s cubic-bezier(.2,.6,.2,1) both;transform-origin:50% 60%}
+.scrollcue{position:absolute;left:50%;bottom:16px;translate:-50% 0;width:34px;height:4px;border-radius:4px;background:rgba(236,230,218,.4)}
+@media(max-width:600px){.fine{display:none}.tip,.tip.lft{min-width:0;left:12px!important;right:12px;top:auto!important;bottom:70px;transform:none}}
+</style>
+<section class="exp" id="top">
+  <div class="view" id="tower">
+    <div class="tw" id="tw"><svg id="sv" viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid slice" aria-label="Trinity Atmos at night: Block B on the left, Block A on the right. Hover or tap a floor."></svg></div>
+    <div class="tip" id="tip" role="status">
+      <div class="fl"><small>FLOOR</small><b id="tF">18</b></div>
+      <div><h4 id="tN">Residence A</h4><p id="tS">2 Bed · 2 Bath · 1,450 SF</p><span class="chip" id="tC">AVAILABLE · FROM $1.5M</span><button class="go" id="tGo">VIEW RESIDENCE →</button></div>
+    </div>
+    <div class="fine">Artist’s impression · RERA No. RERAA KM 33 of 2025-2026</div>
+    <div class="scrollcue"></div>
+  </div>
+  <div class="herot"><small>PREMIUM 3 &amp; 4 BHK HOMES · PENTHOUSES WITH PRIVATE TERRACE</small></div>
+  <div class="mpick" id="mpick" aria-label="Choose a home">
+    <div class="seg" role="group" aria-label="Block"><button data-b="B" aria-pressed="false">BLOCK B · 3 BHK</button><button data-b="A" aria-pressed="true">BLOCK A · 4 BHK</button></div>
+    <div class="flc" id="flc" role="group" aria-label="Floor"></div>
+    <div class="mi"><p id="mInfo"><b>Choose a floor</b>Swipe the building or tap a floor number</p><button class="cta" id="mGo" disabled>VIEW →</button></div>
+  </div>
+
+<style>
+#roof{background:#0b1426;overflow:hidden}#roof.on{transition:opacity .9s ease .2s}
+.rw{position:absolute;inset:0;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-size:500% 500%;mask-size:500% 500%;transition:transform 2.2s cubic-bezier(.16,.8,.2,1),filter 1.6s ease,-webkit-mask-size 2.4s cubic-bezier(.5,0,.3,1),mask-size 2.4s cubic-bezier(.5,0,.3,1)}.rw svg{width:100%;height:100%;display:block}
+#roof .rw{transform-origin:50% 30%}
+#roof .rw{cursor:pointer}
+#roof.hidep .panel{opacity:0!important;pointer-events:none;transform:translate(40px,-50%)!important;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)!important}
+.rhint{white-space:nowrap;position:absolute;right:max(3vw,16px);bottom:28px;z-index:4;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11px;letter-spacing:.16em;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s}
+#roof.hidep .rhint{opacity:1;pointer-events:auto}
+@media(max-width:900px){#roof.hidep .panel{transform:translateY(40px)!important}.rhint{left:50%;right:auto;translate:-50% 0}}
+#roof.arr .rw{transform:scale(1.6);filter:blur(16px) brightness(1.5) saturate(.6)}
+.tw.up{transition:transform 1.3s cubic-bezier(.6,0,.3,1),filter 1s ease,opacity .6s ease .55s,-webkit-mask-size .7s ease,mask-size .7s ease!important;transform:scale(1.9)!important;filter:blur(12px) brightness(1.5) saturate(.6)!important;opacity:0!important}
+.fog{position:absolute;inset:-30% -10%;z-index:20;pointer-events:none;opacity:0;background:radial-gradient(40% 18% at 25% 40%,rgba(235,240,248,.95),transparent 70%),radial-gradient(45% 20% at 72% 52%,rgba(225,232,244,.92),transparent 70%),radial-gradient(60% 22% at 50% 62%,rgba(240,244,250,.9),transparent 72%),radial-gradient(35% 14% at 15% 70%,rgba(220,228,240,.85),transparent 70%),radial-gradient(38% 16% at 88% 30%,rgba(230,236,246,.85),transparent 70%);filter:blur(18px)}
+.exp.flyup .fog{animation:fogUp 1.7s cubic-bezier(.4,0,.3,1) both}.exp.flydn .fog{animation:fogDn 1.5s cubic-bezier(.4,0,.3,1) both}
+@keyframes fogUp{0%{opacity:0;transform:translateY(55%) scale(1.1)}35%,55%{opacity:1}100%{opacity:0;transform:translateY(-55%) scale(1.4)}}
+@keyframes fogDn{0%{opacity:0;transform:translateY(-55%) scale(1.4)}40%,55%{opacity:1}100%{opacity:0;transform:translateY(55%) scale(1.1)}}
+.alt{position:absolute;left:max(3vw,16px);top:50%;z-index:21;font-size:11px;letter-spacing:.24em;color:#fff;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.alt b{display:inline-block;min-width:2.2em;font:500 44px/1 var(--serif);letter-spacing:0;vertical-align:-6px;margin:0 4px;text-align:right}
+.exp.flyup .alt,.exp.flydn .alt{opacity:1}
+.rdraw{fill:none;stroke:#bff3ee;stroke-width:4;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 8px #1fa9a3)}
+#roof.land .rdraw{animation:draw 1.3s cubic-bezier(.6,0,.2,1) .2s forwards,fadeo .8s ease 2.2s forwards}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fadeo{to{opacity:0}}
+.rpoly{opacity:0;transition:opacity .9s ease}#roof.land .rpoly{opacity:1;transition-delay:1.2s}
+.rtag{transform-box:fill-box;transform-origin:center}.rtag circle:first-child{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}#roof.land .rtag circle:first-child{transform:none;transition-delay:1.4s}
+@media (prefers-reduced-motion:reduce){.fog,.alt{display:none}}
+.rpoly{fill:rgba(31,169,163,.16);stroke:#7fe0d9;stroke-width:3;stroke-dasharray:10 8;stroke-linejoin:round;animation:dash 18s linear infinite}@keyframes dash{to{stroke-dashoffset:-360}}
+.rtag circle{fill:var(--blue);stroke:#fff;stroke-width:4}.rtag .rp{fill:none;stroke:#7fe0d9;stroke-width:2;animation:rp 2s infinite}@keyframes rp{to{r:46;opacity:0}}
+#roof .panel{transition:opacity .8s 1s,transform .8s 1s}#roof .rcard{width:min(370px,calc(100vw - 32px));padding:28px}
+.rcard h2{margin:6px 0 8px!important;font:500 40px/1 var(--serif)!important}
+.rlede{margin:0 0 20px!important;font-size:14.5px!important;line-height:1.5;color:#d6dae2!important;display:block!important}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.rgrid div{padding:14px 14px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.rgrid b{display:block;font:500 26px/1 var(--serif);white-space:nowrap}.rgrid span{display:block;margin-top:6px;font-size:11.5px;line-height:1.3;color:rgba(236,230,218,.72)}
+.rprice{display:flex;align-items:baseline;justify-content:space-between;padding:12px 2px 16px;border-top:1px solid rgba(255,255,255,.14)}
+.rprice span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(236,230,218,.7)}.rprice b{font:500 26px var(--serif);color:var(--gold)}
+.rcard .cta{width:100%;padding:16px;border-radius:14px;font-size:12px;letter-spacing:.16em}
+.rback{display:block;width:100%;margin-top:8px;padding:12px;background:none;border:0;font-size:13px;color:rgba(236,230,218,.8);letter-spacing:.04em}.rback:hover{color:#fff}
+@media(max-width:900px){#roof .rcard{padding:18px;max-height:none;background:linear-gradient(140deg,rgba(20,30,52,.82),rgba(10,17,32,.9))!important}.rcard h2{font-size:30px!important}.rlede{display:none!important}.rgrid b{font-size:21px}.rgrid div{padding:10px 12px}.rprice{padding:8px 2px 10px}.rprice b{font-size:22px}}
+#roof .panel{background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(31,169,163,.08));border:1px solid rgba(255,255,255,.24);border-radius:24px;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}#roof .panel .stats{border-color:rgba(255,255,255,.18)}#roof.arr .panel{opacity:0;transform:translate(30px,-50%)}
+@media(max-width:900px){#roof.arr .panel{transform:translateY(30px)}}
+#plan{background:radial-gradient(120% 90% at 40% 45%,#1c2846 0%,#0c1426 55%,#070c18 100%)}
+.pw{position:absolute;inset:0}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:1;transition:opacity 1s}
+#c3:active{cursor:grabbing}
+.room.render #c3{opacity:0;transition:opacity .9s .5s}
+.walk .fx{opacity:.55}
+.whint{font-size:11px;letter-spacing:.12em;color:rgba(236,230,218,.75);margin:0 0 6px}
+.render .whint{visibility:hidden}
+.rv{flex:none!important}
+#hsl{position:absolute;inset:0;pointer-events:none}
+#hsl .hs{pointer-events:auto;transition:opacity .4s}
+.room #hsl .hs{opacity:0;pointer-events:none}
+#v3load.err{top:auto;bottom:90px;color:#e8b8a0;z-index:2}
+#v3load{position:absolute;left:38%;top:50%;translate:-50% -50%;font-size:11px;letter-spacing:.16em;color:var(--mute)}
+.fb{display:none;position:absolute;left:38%;top:52%;width:min(64vw,calc(84vh*1.636));translate:-50% -50%}
+.nogl .fb{display:block}.nogl #c3,.nogl #hsl{display:none}
+.zctl{position:absolute;left:max(3vw,16px);bottom:24px;display:flex;gap:6px;align-items:center;transition:opacity .5s}
+.room .zctl{opacity:0;pointer-events:none}
+.nogl~.zctl{display:none}
+.zctl button{width:40px;height:40px;background:rgba(8,13,26,.72);border:1px solid var(--line);font-size:18px;line-height:1;padding:0}
+.zctl button.fit{width:auto;padding:0 12px;font-size:11px;letter-spacing:.14em}
+.zctl span{margin-left:10px;font-size:11px;letter-spacing:.12em;color:rgba(236,230,218,.7)}
+@media(max-width:900px){.zctl{bottom:auto;top:74px;left:12px}.zctl span{display:none}#v3load{left:50%;top:32%}.fb{left:50%;top:34%;width:96vw}}
+.hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--blue);border:3px solid rgba(255,255,255,.88);padding:0;box-shadow:0 0 0 0 rgba(61,123,240,.7);animation:pulse 2s infinite}
+.hs::after{content:attr(data-l);position:absolute;left:30px;top:-1px;white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#fff;background:rgba(8,14,28,.85);padding:3px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.hs:hover::after,.hs:focus-visible::after{opacity:1}
+.rooms{position:absolute;inset:0;pointer-events:none}
+.rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.1s ease,transform 7s cubic-bezier(.2,.6,.2,1)}
+.rimg.on{opacity:1;transform:scale(1.02)}
+.fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:linear-gradient(rgba(6,10,20,.45),transparent 22%,transparent 62%,rgba(6,10,20,.7))}
+.room .fx{opacity:1}
+.panel{position:absolute;right:max(3vw,16px);top:50%;transform:translateY(-50%);width:300px;padding:26px;background:rgba(9,15,29,.82);border:1px solid var(--line);backdrop-filter:blur(8px);transition:opacity .6s,transform .6s}
+.room .panel{opacity:0;pointer-events:none;transform:translate(30px,-50%)}
+.panel small{font-size:10px;letter-spacing:.2em;color:var(--mute)}
+.panel h2{margin:4px 0 14px;font:500 38px/1.05 var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.stats b{display:block;font:500 17px/1.15 var(--serif)}.panel h2{font-size:32px!important}
+.stats span{font-size:10px;letter-spacing:.14em;color:var(--mute)}
+.price{margin:14px 0 6px;font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.price b{font:500 30px var(--serif);color:var(--ink);letter-spacing:0;margin-left:8px}
+.panel p{font-size:13.5px;color:#c4c8d2;margin:0 0 12px}
+.rl{list-style:none;margin:0 0 18px;padding:0}
+.rl button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:13.5px;display:flex;align-items:center;gap:10px}
+.rl button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.rl button:hover{color:#fff;padding-left:4px}
+.btns{display:flex;gap:10px}
+.ghost{flex:1;background:none;border:1px solid var(--line);padding:11px 8px;font-size:11px;letter-spacing:.14em}
+.ghost:hover{border-color:var(--ink)}
+.btns .cta{flex:1.2}
+.note{font-size:11.5px!important;color:var(--gold)!important}
+.rbar{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:26px;display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;opacity:0;pointer-events:none;transition:opacity .8s .4s}
+.room .rbar{opacity:1;pointer-events:auto}
+.rbar .ttl small{font-size:10px;letter-spacing:.2em;color:rgba(236,230,218,.75)}
+.rbar .ttl h3{margin:0;font:500 34px/1.1 var(--serif)}
+.rbar .ghost{flex:none;background:rgba(8,13,26,.6)}
+.tabs{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{background:rgba(8,13,26,.72);border:1px solid var(--line);padding:10px 14px;font-size:11px;letter-spacing:.14em}
+.tabs button[aria-pressed=true]{background:#f4efe6;color:#0a1120}
+@media(max-width:900px){.pimg{left:50%;top:34%;width:96vw}.panel{top:auto;bottom:12px;left:12px;right:12px;width:auto;transform:none;padding:16px;max-height:46%;overflow:auto}.room .panel{transform:translateY(30px)}.panel h2{font-size:28px;margin-bottom:8px}.panel p{display:none}.rl{display:none}}
+@media(max-width:600px){.rbar .ttl h3{font-size:26px}.tabs{margin-left:0}.hs{width:20px;height:20px;margin:-10px 0 0 -10px;border-width:2px}}
+</style>
+  <div class="fog" aria-hidden="true"></div><div class="alt" aria-hidden="true">ALTITUDE <b id="altN">0</b> M</div>
+  <div class="view" id="roof" aria-label="Rooftop view of Block A">
+    <div class="rw" id="rw"><svg id="rsv" viewBox="410 10 1500 844" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0b1426"/><stop offset="1" stop-color="#0b1426" stop-opacity="0"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1426" stop-opacity="0"/><stop offset=".45" stop-color="#0b1426"/></linearGradient></defs><rect x="-200" y="-600" width="2600" height="2400" fill="#0b1426"/><image href="top_x.webp" x="-320" y="-320" width="2088" height="1726"/>
+      <polygon class="rpoly" points="580,258 1128,258 1130,244 1226,244 1252,262 1258,412 1290,422 1288,532 580,530"/><polygon class="rdraw" pathLength="100" points="580,258 1128,258 1130,244 1226,244 1252,262 1258,412 1290,422 1288,532 580,530"/>
+      <g class="rtag" transform="translate(920 395)"><circle r="12"/><circle class="rp" r="12"/></g></svg></div>
+    <button class="rhint" id="rhint" aria-label="Show penthouse details">TAP PHOTO FOR DETAILS</button>
+    <aside class="panel rcard">
+      <small>BLOCK A · 6TH FLOOR · ROOFTOP</small>
+      <h2>The Penthouses</h2>
+      <p class="rlede">Two four-bedroom homes crowning Block A, each with a private terrace on the roof above.</p>
+      <div class="rgrid">
+        <div><b>4 BHK</b><span>2 homes</span></div>
+        <div><b>1,383</b><span>sq ft terrace · Flat A</span></div>
+        <div><b>3,377</b><span>sq ft super built-up</span></div>
+        <div><b>1,247</b><span>sq ft terrace · Flat B</span></div>
+      </div>
+      <div class="rprice"><span>Price</span><b>On request</b></div>
+      <button class="cta" id="roof3d">VIEW PENTHOUSE IN 3D</button>
+      <button class="rback" id="roofDown">↓ Back to building</button>
+    </aside>
+  </div>
+  <div class="view" id="plan">
+    <div class="pw" id="v3"><canvas id="c3" aria-label="Interactive 3D model of the residence. Drag to turn, scroll or pinch to zoom."></canvas><div id="hsl"></div><p id="v3load">Loading 3D home</p><img class="fb" src="fallback.webp" alt="Cut-away 3D view of the residence"></div>
+    <div class="zctl"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button class="fit" id="zFit">WHOLE HOME</button><span id="zHint">MOVE OR DRAG TO TURN · SCROLL TO ZOOM</span></div>
+    <div class="rooms" id="rooms">
+      <img class="rimg" data-r="living" src="living.webp" alt="Indicative living room and kitchen">
+      <img class="rimg" data-r="bedroom" src="bedroom.webp" alt="Indicative primary bedroom">
+      <img class="rimg" data-r="bath" src="bath.webp" alt="Indicative primary bath">
+    </div>
+    <div class="fx"></div>
+    <aside class="panel" aria-live="polite">
+      <small id="pTag">FLOOR 25 · AVAILABLE</small>
+      <h2 id="pName">Residence A</h2>
+      <div class="stats"><div><b id="pBd">4</b><span>BHK</span></div><div><b id="pBa">2,025</b><span>CARPET SQ FT</span></div><div><b id="pSf">3,378</b><span>SUPER BUILT-UP</span></div></div>
+      <div class="price">PRICE<b id="pPr">On request</b></div>
+      <p id="pDesc"></p>
+      <ul class="rl">
+        <li><button data-room="living">Living &amp; Kitchen</button></li>
+        <li><button data-room="bedroom">Primary Bedroom</button></li>
+        <li><button data-room="bath">Primary Bath</button></li>
+      </ul>
+      <div class="btns"><button class="ghost" id="backTower">BACK TO BUILDING</button><button class="cta" data-tour data-from-plan>REQUEST FLOOR PLAN</button></div>
+    </aside>
+    <div class="rbar">
+      <button class="ghost" id="backPlan">BACK TO FLOOR PLAN</button>
+      <button class="ghost rv" id="rvBtn" aria-pressed="false" style="display:none">RENDERED VIEW</button>
+      <div class="ttl"><p class="whint" id="wHint">DRAG TO LOOK · SCROLL OR W A S D TO WALK · DOUBLE-CLICK TO GO THERE</p><small id="rTag">FLOOR 25 · RESIDENCE A</small><h3 id="rName">Living &amp; Kitchen</h3></div>
+      <div class="tabs" role="group" aria-label="Rooms">
+        <button data-room="living" aria-pressed="true">LIVING &amp; KITCHEN</button>
+        <button data-room="bedroom" aria-pressed="false">PRIMARY BEDROOM</button>
+        <button data-room="bath" aria-pressed="false">PRIMARY BATH</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+h2.big{font:500 clamp(36px,5vw,58px)/1.04 var(--serif);margin:0;text-wrap:balance}
+.lead{font-size:17px;color:#c4c8d2;max-width:60ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.figs div{padding:22px 18px 0 0}
+.figs b{display:block;font:500 clamp(30px,4vw,44px)/1 var(--serif);color:var(--gold)}
+.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.introx{position:relative;overflow:hidden}
+.introx .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.introx .intro{display:block}.introx .lead{margin-top:16px;font-size:16px}
+.introx h2.big{font-size:clamp(40px,5.4vw,66px);line-height:1}
+.introx h2.big::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:30px 0 26px}
+.introx h2.big .acc{font-style:italic;color:var(--gold)}
+.introx .lead.lede1{margin-top:0;font:400 clamp(21px,2.1vw,27px)/1.35 var(--serif);color:var(--ink);max-width:34ch}
+@media(max-width:860px){.introx h2.big::after{margin:22px 0 20px}}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden}.ph img{width:100%;height:115%;object-fit:cover;object-position:60% 50%;will-change:transform}
+.ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.introx .figs{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+@media(max-width:860px){.introx .wrap{grid-template-columns:1fr}.ph{aspect-ratio:4/3}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}.w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}h2.in .w>span{transform:none}
+.hdr{transition:background .5s,backdrop-filter .5s}.hdr.sc{background:linear-gradient(rgba(10,17,32,.95),rgba(10,17,32,.8) 70%,rgba(10,17,32,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);padding-bottom:22px}
+.pbar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+#sv{transform-origin:50% 85%;will-change:transform}.gal img{will-change:transform}
+.reveal{position:relative;overflow:hidden}
+.reveal::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,#1fa9a3,#2b7fd0);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.reveal.r::before{transform-origin:100% 50%}
+.reveal.in::before{animation:wipe 1.25s cubic-bezier(.77,0,.18,1) var(--d,0s) both}
+.reveal.r.in::before{animation-name:wipeR}
+@keyframes wipe{0%{transform:scaleX(0);transform-origin:0 50%}48%{transform:scaleX(1);transform-origin:0 50%}52%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes wipeR{0%{transform:scaleX(0);transform-origin:100% 50%}48%{transform:scaleX(1);transform-origin:100% 50%}52%{transform:scaleX(1);transform-origin:0 50%}100%{transform:scaleX(0);transform-origin:0 50%}}
+.reveal img{opacity:0;filter:blur(8px) brightness(.55) saturate(.7);scale:1.28;transition:opacity .01s linear calc(var(--d,0s) + .6s),filter 1.4s ease calc(var(--d,0s) + .6s),scale 2.2s cubic-bezier(.16,.8,.2,1) calc(var(--d,0s) + .6s),transform .9s cubic-bezier(.2,.7,.2,1)!important}
+.reveal.in img{opacity:1;filter:none;scale:1}
+.reveal figcaption,.reveal>span{opacity:0;translate:0 10px;transition:opacity .8s calc(var(--d,0s) + 1.2s),translate .8s calc(var(--d,0s) + 1.2s)}
+.reveal.in figcaption,.reveal.in>span{opacity:1;translate:0 0}
+.reveal .pin{opacity:0;transition:opacity .6s calc(var(--d,0s) + 1.4s)}.reveal.in .pin{opacity:1}
+@media (prefers-reduced-motion:reduce){.reveal::before{display:none}.reveal img,.reveal figcaption,.reveal>span,.reveal .pin{opacity:1!important;filter:none!important;scale:1!important;translate:none!important}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.w>span{transform:none}.rv{opacity:1;transform:none}.ph{clip-path:none}}
+</style>
+<section class="band introx">
+  <div class="wrap">
+   <div>
+    <div class="intro">
+      <h2 class="big">Derived from “atmosphere”: light, air and space that flow freely.</h2>
+      <p class="lead lede1">Two G+6 buildings on a quiet bye-lane off Beltola Road, a few minutes from GS Road and Six Mile.</p>
+      <p class="lead">Spacious 3 and 4 BHK homes, Vastu-compliant, with 22-foot-high private sit-outs, a rooftop pool and terrace garden, and penthouses with their own terraces.</p>
+    </div>
+    <div class="figs">
+      <div><b data-n="2">2</b><span>blocks, G+6 floors each</span></div>
+      <div><b data-n="24">24</b><span>residences in total</span></div>
+      <div><b data-n="22" data-s="′">22′</b><span>high private sit-outs</span></div>
+      <div><b data-n="100" data-s="%">100%</b><span>DG power backup</span></div>
+    </div>
+   </div>
+   <div class="ph reveal" data-par><img src="side.webp" alt="Trinity Atmos side view at dusk" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+#residences{background:linear-gradient(var(--bg),var(--bg2) 140px,var(--bg2) calc(100% - 140px),var(--bg))}
+.rhd{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rtabs{display:flex;gap:0;border:1px solid var(--line);flex-wrap:wrap}
+.rtabs button{min-height:48px;padding:0 20px;background:none;border:0;border-right:1px solid var(--line);font-size:12px;letter-spacing:.14em;color:var(--mute);transition:background .4s,color .4s}
+.rtabs button:last-child{border-right:0}.rtabs button[aria-selected=true]{background:#f4efe6;color:#0a1120}
+.rsel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:40px;align-items:start}
+.rph{position:relative;aspect-ratio:5/4;overflow:hidden}
+.rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);scale:1.15}
+.rph img.on{clip-path:inset(0);scale:1;z-index:1;transition:clip-path 1s cubic-bezier(.77,0,.18,1),scale 1.6s cubic-bezier(.16,.8,.2,1)}.rph img.was{clip-path:inset(0);scale:1}
+.rph .lbl{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:70px 22px 18px;background:linear-gradient(transparent,rgba(6,10,20,.85));display:flex;justify-content:space-between;align-items:end;gap:12px}
+.rph .lbl b{font:500 clamp(40px,5vw,64px)/.9 var(--serif)}.rph .lbl span{font-size:11px;letter-spacing:.18em;color:#9fd8d3;text-align:right}
+.rinfo h3{margin:0;font:500 clamp(30px,3.4vw,42px)/1.05 var(--serif)}
+.rinfo .rd{color:#c4c8d2;margin:12px 0 22px;font-size:15.5px}
+.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec th{font-weight:400;font-size:11px;letter-spacing:.16em;color:var(--mute);text-align:right;padding:0 0 8px}.spec th:first-child{text-align:left}
+.spec td{padding:10px 0;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.spec td:first-child{text-align:left;color:#c4c8d2;white-space:normal}
+.spec tr.hi td{color:var(--gold);font:500 20px var(--serif)}.spec tr.hi td:first-child{font:14.5px var(--sans);color:var(--ink)}
+.abar{margin:22px 0 6px;display:grid;gap:8px}.abar div{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;font-size:12px;color:var(--mute)}
+.abar i{height:8px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}.abar i::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,var(--blue),#2b7fd0);transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rfoot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(2,34px);gap:6px 10px}.mini small{grid-column:span 1;text-align:center;font-size:10px;letter-spacing:.14em;color:var(--mute)}
+.mini button{height:22px;padding:0;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:10px;color:var(--mute);transition:background .4s,border-color .4s,color .4s}
+.mini button.lit{background:rgba(31,169,163,.25);border-color:var(--blue);color:#fff}.mini button.lit:hover{background:var(--blue)}
+.mini button:disabled{cursor:default}
+.ract{display:flex;flex-direction:column;gap:10px}.ract .cta,.ract .ghost{padding:14px 16px}.ract p{margin:0;font-size:13px;color:var(--mute)}.ract p b{color:var(--gold);font:500 22px var(--serif);margin-left:6px}
+@media(max-width:900px){.rsel{grid-template-columns:1fr}.rtabs{width:100%}.rtabs button{flex:1;padding:0 6px;font-size:10.5px;letter-spacing:.06em}}
+@media(max-width:600px){.mini{grid-template-columns:none;grid-template-rows:repeat(2,34px);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:100%}.mini small{align-self:center;text-align:left;padding-right:4px}.mini button{order:var(--o);height:34px;border-radius:8px}.rfoot{grid-template-columns:1fr}}
+@media(max-width:480px){.rfoot{grid-template-columns:1fr}.abar div{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<section class="band" id="residences">
+  <div class="wrap">
+    <div class="rhd"><h2 class="big">Residences</h2><div class="rtabs" role="tablist" id="rtabs"></div></div>
+    <div class="rsel">
+      <div class="rph rv" id="rph"><div class="lbl"><b id="rBig">4 BHK</b><span id="rLbl"></span></div></div>
+      <div class="rinfo">
+        <h3 id="rTitle"></h3><p class="rd" id="rDesc"></p>
+        <table class="spec"><thead><tr><th>AREA (SQ FT)</th><th>FLAT A</th><th>FLAT B</th></tr></thead><tbody id="rSpec"></tbody></table>
+        <div class="abar" id="rBar"></div>
+        <div class="rfoot">
+          <div><div class="mini" id="rMini" aria-label="Floors with this home"></div></div>
+          <div class="ract"><p>PRICE<b>On request</b></p><button class="cta" id="rGo"></button><button class="ghost" data-tour id="rReq">REQUEST FLOOR PLAN &amp; PRICE</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#amenities{background:radial-gradient(90% 70% at 20% 30%,#12203a 0,var(--bg) 70%)}
+.amx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.amv{position:sticky;top:88px}
+.amimg{position:relative;aspect-ratio:4/5;max-height:78vh;width:100%;overflow:hidden}
+.amimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);scale:1.18}
+.amimg img.on{clip-path:inset(0);scale:1;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1),scale 1.8s cubic-bezier(.16,.8,.2,1)}
+.amimg img.was{clip-path:inset(0);scale:1}
+.amcap{position:absolute;left:0;bottom:0;right:0;z-index:2;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(6,10,20,.85));font:500 26px var(--serif)}
+.amcap .t{display:block;overflow:hidden}.amcap .t>span{display:block;animation:capin .8s cubic-bezier(.2,.7,.2,1) .25s both}@keyframes capin{from{transform:translateY(105%)}}
+.amcap small{display:block;font:12px var(--sans);letter-spacing:.16em;color:#9fd8d3;margin-bottom:4px}
+.amx .lead{margin:18px 0 26px}
+.aml{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.aml button{position:relative;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;color:var(--mute);transition:color .5s}
+.aml button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.77,0,.18,1)}.aml button.on::after{transform:none}
+.aml button i{grid-row:1/3;width:10px;height:10px;margin-top:9px;border:1.5px solid currentColor;border-radius:50%;transition:background .4s,border-color .4s,transform .4s}
+.aml b{font:500 23px/1.2 var(--serif);color:var(--ink);opacity:.62;transition:opacity .4s}
+.aml span{font-size:14px;opacity:.5;transition:opacity .5s}
+.aml button.on{color:#c4c8d2}.aml button.on b{opacity:1}.aml button.on span{opacity:1}
+.aml button.on i{background:var(--blue);border-color:var(--blue);transform:scale(1.25)}
+.aml button:hover b{opacity:1}
+@media(max-width:860px){.amimg img.on{transition:clip-path .65s cubic-bezier(.65,0,.25,1),scale 1s cubic-bezier(.16,.8,.2,1)}.amcap .t>span{animation-duration:.5s;animation-delay:.08s}.aml button::after{transition-duration:.5s}.amx{grid-template-columns:1fr}.amv{top:56px;z-index:3;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding:0}.amimg{aspect-ratio:16/10;max-height:40vh}.amcap{font-size:20px;padding:40px 16px 12px}}
+</style>
+<section class="band" id="amenities">
+  <div class="wrap amx">
+    <div class="amv rv"><div class="amimg" id="amimg"></div></div>
+    <div>
+      <h2 class="big">Life above the noise</h2>
+      <p class="lead">A rooftop pool, a covered terrace garden and a glass-roofed clubhouse, with grounds for children and quiet sit-outs below.</p>
+      <ul class="aml" id="am"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:40px;height:min(70vw,640px)}
+.gal figure{margin:0;position:relative;overflow:hidden}.gal figure:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-size:10.5px;letter-spacing:.2em;background:rgba(8,13,26,.7);padding:4px 8px}
+.loc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);margin-top:40px;align-items:start}
+.loc2 img{width:100%;height:auto;display:block}.mapw{position:relative}.pin{position:absolute;left:32.6%;top:59.6%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 0 rgba(31,169,163,.8);animation:pp 1.8s infinite}@keyframes pp{to{box-shadow:0 0 0 22px rgba(31,169,163,0)}}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}.dl h3{grid-column:1/-1;margin:18px 0 2px;font:500 22px var(--serif);color:var(--gold)}.dl h3:first-child{margin-top:0}
+.dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:14.5px;color:#c4c8d2}.dl b{font-weight:400;color:var(--ink)}
+@media(max-width:820px){.gal{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.gal figure:first-child{grid-row:auto}.loc2{grid-template-columns:1fr}}
+@media(max-width:480px){.dl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="gallery">
+  <div class="wrap">
+    <h2 class="big">Gallery</h2>
+    <div class="gal">
+      <figure class="reveal"><img src="aerial.webp" alt="Aerial view of both blocks with the rooftop pool and terrace gardens" loading="lazy"><figcaption>AERIAL VIEW</figcaption></figure>
+      <figure class="reveal r" style="--d:.15s"><img src="entrance.webp" alt="Entrance gate and Trinity Atmos sign at night" loading="lazy"><figcaption>ENTRANCE</figcaption></figure>
+      <figure class="reveal r" style="--d:.3s"><img src="side.webp" alt="Side view of the building at dusk" loading="lazy"><figcaption>SIDE VIEW</figcaption></figure>
+    </div>
+  </div>
+</section>
+<style>
+#location{background:linear-gradient(var(--bg),var(--bg2) 140px,var(--bg2) calc(100% - 140px),var(--bg))}
+.locx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.addr{margin:18px 0 26px;font-size:16px;color:#c4c8d2}.addr a{display:inline-block;margin-top:8px;color:var(--gold);text-decoration:none;border-bottom:1px solid currentColor;font-size:13px;letter-spacing:.12em}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ltabs button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);font-size:12px;letter-spacing:.14em}
+.ltabs button[aria-selected=true]{background:#f4efe6;color:#0a1120;border-color:#f4efe6}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 88px;align-items:end;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line);animation:din .6s cubic-bezier(.2,.7,.2,1) both}
+.drow span{font-size:15px;color:#c4c8d2}.drow b{grid-row:1/3;grid-column:2;text-align:right;font:500 34px/1 var(--serif);color:var(--gold);white-space:nowrap}.drow b small{font:13px var(--sans);color:var(--mute);margin-left:4px}
+.drow em{height:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.drow em::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,var(--blue),#2b7fd0);transform-origin:0 50%;animation:bar 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:inherit}
+@keyframes din{from{opacity:0;transform:translateY(14px)}}@keyframes bar{from{transform:scaleX(0)}}
+.mapf{position:relative;padding:12px;background:#f7f9fb;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mapf img{width:100%;height:auto;display:block}
+.mtag{display:none;position:absolute;left:calc(32.6% + 18px);top:calc(59.6% - 2px);translate:0 -50%;background:#0a1120;color:#fff;font-size:11px;letter-spacing:.14em;padding:5px 9px;white-space:nowrap}
+@media(max-width:860px){.locx{grid-template-columns:1fr}.locx .mapf{order:-1}}
+</style>
+<section class="band" id="location">
+  <div class="wrap locx">
+    <div>
+      <h2 class="big">Connected on every side</h2>
+      <p class="addr">#24 Basisthapur, Bye Lane-3, PO Beltola, Guwahati-781028. Off Beltola Road, minutes from GS Road and Six Mile.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Basisthapur%20Bye%20Lane%203%20Beltola%20Guwahati%20781028">OPEN IN GOOGLE MAPS ↗</a></p>
+      <div class="ltabs" role="tablist"><button role="tab" data-t="0" aria-selected="true">EMERGENCY</button><button role="tab" data-t="1" aria-selected="false">TRANSPORT</button><button role="tab" data-t="2" aria-selected="false">INSTITUTIONS</button></div>
+      <div id="dlist" role="tabpanel"></div>
+    </div>
+    <div class="mapf reveal"><div class="mapw" style="position:relative"><img src="map.webp" alt="Location map: Bye Lane-3 off Beltola Road, between GS Road and NH 37" loading="lazy"><i class="pin"></i><span class="mtag">ATMOS</span></div></div>
+  </div>
+</section>
+<style>
+#tourSec{background:linear-gradient(var(--bg),var(--bg2) 140px)}
+.tourg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+#tourSec h2.big .acc{font-style:italic;color:var(--gold)}
+#tourSec h2.big::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:30px 0 26px}
+#tourSec .lede1{margin:0;font:400 clamp(21px,2.1vw,27px)/1.35 var(--serif);color:var(--ink);max-width:30ch}
+#tourSec .lead+.lead{margin-top:14px;font-size:16px}
+.tcon{margin:34px 0 0;border-top:1px solid var(--line)}
+.tcon div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tcon dt{font-size:11px;letter-spacing:.18em;color:var(--mute)}
+.tcon dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.tcon a{color:var(--ink);text-decoration:none;font:500 clamp(18px,1.8vw,22px)/1.3 var(--serif);overflow-wrap:anywhere;transition:color .3s}
+.tcon a:hover{color:var(--gold)}
+@media(max-width:860px){#tourSec h2.big::after{margin:22px 0 20px}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+label.full{grid-column:1/-1}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(236,230,218,.3);padding:10px 0;font-size:16px;border-radius:0}
+select option{background:#0f182b}
+textarea{min-height:80px;resize:vertical}
+form .cta{grid-column:1/-1;justify-self:start;padding:14px 22px}
+.wa{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}.waf{position:fixed;right:18px;bottom:var(--wab,22px);z-index:40;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:999px;background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:#fff;font-size:12px;letter-spacing:.14em;font-weight:500;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .5s,transform .5s,bottom .4s,padding .4s,background .3s}.waf:hover{background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.08))}.waf .wi{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,#3ee07f,#1fae54);color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.45)}.waf .wi::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #3ee07f;animation:wap 2.4s ease-out infinite}@keyframes wap{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}.waf .wl{white-space:nowrap;transition:opacity .3s,max-width .4s;max-width:120px;overflow:hidden}.waf.ico{padding:6px}.waf.ico .wl{max-width:0;opacity:0}@media (prefers-reduced-motion:reduce){.waf .wi::after{animation:none}}.waf.on{opacity:1;transform:none;pointer-events:auto}body.locked .waf{opacity:0;pointer-events:none}.waf svg{width:20px;height:20px}
+.ok{grid-column:1/-1;color:var(--gold);font-size:14.5px;min-height:1.4em;margin:0}
+@media(max-width:760px){.tourg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<style>
+#plans{background:linear-gradient(var(--bg),var(--bg2) 140px,var(--bg2) calc(100% - 140px),var(--bg))}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 22px}
+.ptabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;font-size:12px;letter-spacing:.12em;color:var(--mute);transition:background .35s,color .35s}
+.ptabs button[aria-selected=true]{background:#f4efe6;color:#0a1120;border-color:#f4efe6}
+.pcard{position:relative;background:#f6f7f9;border-radius:18px;padding:clamp(12px,2vw,26px);box-shadow:0 30px 80px rgba(0,0,0,.4);cursor:zoom-in}
+.pcard img{display:block;width:100%;max-height:68vh;object-fit:contain;transition:opacity .4s}
+.pcard .zh{position:absolute;right:16px;bottom:14px;background:#0a1120;color:#fff;font-size:11px;letter-spacing:.14em;padding:7px 12px;border-radius:999px}
+.pmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:16px;color:#c4c8d2;font-size:14.5px}.pmeta b{color:var(--gold);font-weight:400}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,10,20,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.on{display:block}.lb img{display:block;width:max(100%,1400px);max-width:none;background:#f6f7f9}
+.lb button{position:fixed;top:14px;right:14px;z-index:2;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,17,32,.8);color:#fff;font-size:12px;letter-spacing:.14em}
+.lb small{position:fixed;left:16px;bottom:14px;color:#c4c8d2;font-size:12px;background:rgba(10,17,32,.8);padding:6px 10px;border-radius:999px}
+</style>
+<section class="band" id="plans">
+  <div class="wrap">
+    <h2 class="big">Floor plans</h2>
+    <p class="lead">The architect’s plans from the Trinity Atmos brochure. Tap a plan to open it full size and zoom in.</p>
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pcard rv" id="pcard" role="button" tabindex="0" aria-label="Open the floor plan full size"><img id="pimg" src="plan_a.webp" alt="" loading="lazy"><span class="zh">TAP TO ZOOM</span></div>
+    <div class="pmeta" id="pmeta"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Floor plan, full size"><button id="lbX">✕ CLOSE</button><img id="lbImg" alt=""><small>Scroll or drag to move around the plan</small></div>
+
+<style>
+#payment{background:linear-gradient(var(--bg),var(--bg2) 140px,var(--bg2) calc(100% - 140px),var(--bg))}
+.ppw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);margin-top:34px;align-items:start}
+.ppv{position:sticky;top:96px}
+.pbsvg{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.pst{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transform-box:fill-box}
+.pst.show{opacity:1;transform:none}
+.pbsvg .fr{fill:#3b4b68;transition:fill .6s}.pbsvg .sl{fill:#c8ced9}.pbsvg .win{fill:#26344f;transition:fill .6s}
+.pbsvg.brick .fr{fill:#eef0f3}.pbsvg.brick .win{fill:#5f6f8c}.pbsvg.lit .win{fill:#f1c77a}.pbsvg.done{filter:drop-shadow(0 0 22px rgba(241,199,122,.25))}
+.pring{display:flex;align-items:center;gap:18px;margin-top:18px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.pring svg{width:74px;height:74px;flex:none;transform:rotate(-90deg)}.pring circle{fill:none;stroke-width:8}.pring .bgc{stroke:rgba(255,255,255,.1)}.pring .fgc{stroke:url(#pgr);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
+.pring b{display:block;font:500 34px/1 var(--serif);color:var(--gold)}.pring span{font-size:13px;color:#c4c8d2}
+.pps{list-style:none;margin:0;padding:0;position:relative}
+.pps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:rgba(255,255,255,.1)}
+.pps .fill{position:absolute;left:21px;top:22px;width:2px;background:linear-gradient(#1fa9a3,#d2ad72);transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.pps button{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:12px 0;background:none;border:0;text-align:left;color:var(--mute)}
+.pps .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:var(--bg2);font:500 16px var(--serif);color:#c4c8d2;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.pps .t{font-size:15.5px;line-height:1.3;color:#c4c8d2;transition:color .4s}.pps .t small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.pps .p{font:500 20px var(--serif);color:var(--mute);transition:color .4s}
+.pps button.done .n{background:rgba(31,169,163,.18);border-color:#1fa9a3;color:#bff3ee}
+.pps button.cur .n{background:#1fa9a3;border-color:#1fa9a3;color:#fff;transform:scale(1.08)}.pps button.cur .t{color:#fff}.pps button.cur .p,.pps button.done .p{color:var(--gold)}
+.ptags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ptags span{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:12px;letter-spacing:.1em;color:#d6dae2}
+@media(max-width:900px){.ppw{grid-template-columns:1fr}.ppv{position:sticky;top:58px;z-index:3;background:var(--bg2);padding:8px 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}.pbsvg{border-radius:14px}.pring{margin:0;padding:10px 12px}.pring svg{width:56px;height:56px}.pring b{font-size:26px}}
+</style>
+<section class="band" id="payment">
+  <div class="wrap">
+    <h2 class="big">Payment plan</h2>
+    <p class="lead">Pay as it’s built: ten equal instalments of 10%, each due when the building reaches that stage.</p>
+    <div class="ptags"><span>10 INSTALMENTS</span><span>10% EACH</span><span>CONSTRUCTION-LINKED</span></div>
+    <div class="ppw">
+      <div class="ppv">
+        <svg viewBox="0 0 340 340" class="pbsvg" aria-hidden="true">
+<defs><linearGradient id="pgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132240"/><stop offset="1" stop-color="#0b1426"/></linearGradient></defs>
+<rect x="0" y="0" width="340" height="340" rx="22" fill="url(#pgsky)"/>
+<g class="pst on-1" data-s="1"><rect x="40" y="300" width="260" height="2" fill="#3a4a66"/><rect x="58" y="292" width="224" height="8" fill="none" stroke="#7fe0d9" stroke-dasharray="5 5" stroke-width="1.5"/><g transform="translate(286 254)"><rect x="0" y="0" width="34" height="22" rx="3" fill="#d2ad72"/><rect x="15" y="22" width="4" height="24" fill="#8a7550"/><text x="17" y="15" font-size="10" text-anchor="middle" fill="#0a1120" font-family="Jost,sans-serif">SOLD</text></g></g>
+<g class="pst" data-s="2"><g transform="translate(22 236)"><rect width="30" height="38" rx="3" fill="#f4efe6"/><rect x="6" y="9" width="18" height="2" fill="#9aa3b3"/><rect x="6" y="15" width="18" height="2" fill="#9aa3b3"/><rect x="6" y="21" width="12" height="2" fill="#9aa3b3"/><path d="M8 31c4-4 7 2 11-2" stroke="#1fa9a3" stroke-width="2" fill="none"/></g></g>
+<g class="pst" data-s="3"><rect x="80" y="302" width="6" height="30" fill="#6b7a95"/><rect x="116" y="302" width="6" height="30" fill="#6b7a95"/><rect x="152" y="302" width="6" height="30" fill="#6b7a95"/><rect x="188" y="302" width="6" height="30" fill="#6b7a95"/><rect x="224" y="302" width="6" height="30" fill="#6b7a95"/><rect x="260" y="302" width="6" height="30" fill="#6b7a95"/><rect x="62" y="296" width="216" height="8" fill="#8b98b0"/></g>
+<g class="pst" data-s="4"><rect class="fr" x="70" y="266" width="200" height="32" rx="2"/><rect class="sl" x="64" y="263" width="212" height="4"/><rect class="win" x="84" y="275" width="17" height="15" rx="1"/><rect class="win" x="115" y="275" width="17" height="15" rx="1"/><rect class="win" x="146" y="275" width="17" height="15" rx="1"/><rect class="win" x="177" y="275" width="17" height="15" rx="1"/><rect class="win" x="208" y="275" width="17" height="15" rx="1"/><rect class="win" x="239" y="275" width="17" height="15" rx="1"/></g><g class="pst" data-s="5"><rect class="fr" x="70" y="232" width="200" height="32" rx="2"/><rect class="sl" x="64" y="229" width="212" height="4"/><rect class="win" x="84" y="241" width="17" height="15" rx="1"/><rect class="win" x="115" y="241" width="17" height="15" rx="1"/><rect class="win" x="146" y="241" width="17" height="15" rx="1"/><rect class="win" x="177" y="241" width="17" height="15" rx="1"/><rect class="win" x="208" y="241" width="17" height="15" rx="1"/><rect class="win" x="239" y="241" width="17" height="15" rx="1"/></g><g class="pst" data-s="5"><rect class="fr" x="70" y="198" width="200" height="32" rx="2"/><rect class="sl" x="64" y="195" width="212" height="4"/><rect class="win" x="84" y="207" width="17" height="15" rx="1"/><rect class="win" x="115" y="207" width="17" height="15" rx="1"/><rect class="win" x="146" y="207" width="17" height="15" rx="1"/><rect class="win" x="177" y="207" width="17" height="15" rx="1"/><rect class="win" x="208" y="207" width="17" height="15" rx="1"/><rect class="win" x="239" y="207" width="17" height="15" rx="1"/></g><g class="pst" data-s="6"><rect class="fr" x="70" y="164" width="200" height="32" rx="2"/><rect class="sl" x="64" y="161" width="212" height="4"/><rect class="win" x="84" y="173" width="17" height="15" rx="1"/><rect class="win" x="115" y="173" width="17" height="15" rx="1"/><rect class="win" x="146" y="173" width="17" height="15" rx="1"/><rect class="win" x="177" y="173" width="17" height="15" rx="1"/><rect class="win" x="208" y="173" width="17" height="15" rx="1"/><rect class="win" x="239" y="173" width="17" height="15" rx="1"/></g><g class="pst" data-s="6"><rect class="fr" x="70" y="130" width="200" height="32" rx="2"/><rect class="sl" x="64" y="127" width="212" height="4"/><rect class="win" x="84" y="139" width="17" height="15" rx="1"/><rect class="win" x="115" y="139" width="17" height="15" rx="1"/><rect class="win" x="146" y="139" width="17" height="15" rx="1"/><rect class="win" x="177" y="139" width="17" height="15" rx="1"/><rect class="win" x="208" y="139" width="17" height="15" rx="1"/><rect class="win" x="239" y="139" width="17" height="15" rx="1"/></g><g class="pst" data-s="7"><rect class="fr" x="70" y="96" width="200" height="32" rx="2"/><rect class="sl" x="64" y="93" width="212" height="4"/><rect class="win" x="84" y="105" width="17" height="15" rx="1"/><rect class="win" x="115" y="105" width="17" height="15" rx="1"/><rect class="win" x="146" y="105" width="17" height="15" rx="1"/><rect class="win" x="177" y="105" width="17" height="15" rx="1"/><rect class="win" x="208" y="105" width="17" height="15" rx="1"/><rect class="win" x="239" y="105" width="17" height="15" rx="1"/></g><g class="pst" data-s="7"><rect class="fr" x="70" y="62" width="200" height="32" rx="2"/><rect class="sl" x="64" y="59" width="212" height="4"/><rect class="win" x="84" y="71" width="17" height="15" rx="1"/><rect class="win" x="115" y="71" width="17" height="15" rx="1"/><rect class="win" x="146" y="71" width="17" height="15" rx="1"/><rect class="win" x="177" y="71" width="17" height="15" rx="1"/><rect class="win" x="208" y="71" width="17" height="15" rx="1"/><rect class="win" x="239" y="71" width="17" height="15" rx="1"/></g>
+<g class="pst" data-s="10"><g transform="translate(170 40)"><circle r="20" fill="#1fa9a3"/><path d="M-8 0l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>
+        <div class="pring" aria-live="polite"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="pgr"><stop offset="0" stop-color="#1fa9a3"/><stop offset="1" stop-color="#d2ad72"/></linearGradient></defs><circle class="bgc" cx="40" cy="40" r="32"/><circle class="fgc" id="pfg" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="181"/></svg><div><b id="pPct">10%</b><span id="pLbl">paid on booking</span></div></div>
+      </div>
+      <ol class="pps" id="pps"><i class="fill" id="pfill"></i></ol>
+    </div>
+  </div>
+</section>
+<style>
+.emi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);margin-top:36px;align-items:start}
+.emi label{display:block;margin-bottom:22px;font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.emi label output{float:right;font:500 20px var(--serif);letter-spacing:0;color:var(--ink)}
+.emi input[type=range]{width:100%;margin-top:12px;accent-color:#1fa9a3;height:30px}
+.emi input[type=number]{width:100%;margin-top:10px;min-height:48px;font-size:16px}
+.emir{padding:30px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(140deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.emir small{font-size:12px;letter-spacing:.16em;color:var(--mute)}.emir .big2{display:block;margin:6px 0 20px;font:500 clamp(40px,5vw,60px)/1 var(--serif);color:var(--gold);white-space:nowrap}
+.emir dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px;margin:0;font-size:15px;color:#c4c8d2}.emir dd{margin:0;text-align:right;color:var(--ink);white-space:nowrap}
+.emib{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:22px 0 8px}.emib span{transition:flex-grow .6s}
+.emil{display:flex;gap:18px;font-size:12px;color:var(--mute)}.emil i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.emi .note{font-size:12.5px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.emi{grid-template-columns:1fr}}
+</style>
+<section class="band" id="emi">
+  <div class="wrap">
+    <h2 class="big">EMI calculator</h2>
+    <div class="emi">
+      <div>
+        <label>HOME<select id="eHome" style="width:100%;margin-top:10px;min-height:48px;font-size:16px"><option value="A">4 BHK · Block A</option><option value="B">3 BHK · Block B</option><option value="P">Penthouse · Block A</option></select></label>
+        <label>PRICE (₹)<input id="ePrice" type="number" inputmode="numeric" min="100000" step="100000" value="12000000"></label>
+        <label>DOWN PAYMENT <output id="oDown"></output><input id="eDown" type="range" min="10" max="80" step="5" value="20"></label>
+        <label>INTEREST RATE <output id="oRate"></output><input id="eRate" type="range" min="6" max="13" step="0.05" value="8.5"></label>
+        <label>LOAN TENURE <output id="oYrs"></output><input id="eYrs" type="range" min="5" max="30" step="1" value="20"></label>
+      </div>
+      <div class="emir" aria-live="polite">
+        <small>MONTHLY EMI</small><b class="big2" id="eEmi">–</b>
+        <dl><dt>Loan amount</dt><dd id="eLoan"></dd><dt>Down payment</dt><dd id="eDP"></dd><dt>Total interest</dt><dd id="eInt"></dd><dt>Total paid to the bank</dt><dd id="eTot"></dd></dl>
+        <div class="emib"><span id="bP" style="background:#1fa9a3"></span><span id="bI" style="background:#d2ad72"></span></div>
+        <div class="emil"><span><i style="background:#1fa9a3"></i>Principal</span><span><i style="background:#d2ad72"></i>Interest</span></div>
+        <p class="note">The price shown is only an example. Prices are on request, so enter the figure Trinity quotes you. Rates and eligibility depend on your bank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="tourSec">
+  <div class="wrap tourg">
+    <div>
+      <h2 class="big">Book a site visit</h2>
+      <p class="lead lede1">Visit the site at #24 Basisthapur, Bye Lane-3, Beltola.</p>
+      <p class="lead">Floor plans, prices and the payment schedule for any home are sent on request.</p>
+      <dl class="tcon rv"><div><dt>SALES</dt><dd><a href="tel:+916026001000">+91 602 600 1000</a><a href="tel:+916026002000">+91 602 600 2000</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:sales@trinityprojects.in">sales@trinityprojects.in</a></dd></div></dl>
+    </div>
+    <form id="tourForm" novalidate>
+      <label>Name<input id="fName" required autocomplete="name"></label>
+      <label>Email<input id="fMail" type="email" required autocomplete="email"></label>
+      <label>Phone<input id="fTel" type="tel" autocomplete="tel"></label>
+      <label>Preferred date<input id="fDate" type="date"></label>
+      <label class="full">Interested in<select id="fRes"><option>4 BHK · Block A</option><option>3 BHK · Block B</option><option>Penthouse · Block A</option><option>Not sure yet</option></select></label>
+      <label class="full">Message<textarea id="fMsg"></textarea></label>
+      <a class="cta wa" id="waGo" target="_blank" rel="noopener" href="https://wa.me/916026001000">SEND ON WHATSAPP</a>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+<a class="waf" id="waf" target="_blank" rel="noopener" href="https://wa.me/916026001000" aria-label="Chat with Trinity Projects on WhatsApp"><span class="wi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></span><span class="wl">WHATSAPP</span></a>
+<footer><span>Trinity Atmos · #24 Basisthapur, Bye Lane-3, PO Beltola, Guwahati-781028<br>Developer: Trinity Projects · Architects: Simplex Architectures · RERA No. RERAA KM 33 of 2025-2026</span><span style="max-width:60ch">Concept website built from the project brochure. Images are artist’s impressions; the 3D interior is indicative. Areas and details are tentative and subject to change by the developer.</span></footer>
+
+<script>
+{
+
+const $=s=>document.querySelector(s);
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- residence data ---------- */
+const FLOORS={};for(let f=1;f<=6;f++){const pent=f===6;
+ FLOORS['A'+f]={k:'A'+f,f,blk:'A',n:pent?'Penthouse · Block A':'4 BHK · Block A',bd:4,carpet:'2,025–2,032',sbu:f%2?'3,378–3,392':'3,363–3,377',terr:pent,line:pent?'2 penthouses · private terraces 1,247–1,383 sq ft':'2 × 4 BHK per floor · private sit-out'};
+ FLOORS['B'+f]={k:'B'+f,f,blk:'B',n:'3 BHK · Block B',bd:3,carpet:'1,129',sbu:'1,843–1,847',terr:false,line:'2 × 3 BHK per floor · balcony + terrace'}}
+FLOORS.APH={k:'APH',f:'PH',blk:'A',n:'Penthouses · Block A',bd:4,carpet:'2,025–2,032',sbu:'3,363–3,377',terr:true,line:'Rooftop · private terraces 1,247–1,383 sq ft'};
+const statusTxt=d=>'PRICE ON REQUEST · ENQUIRE';
+
+/* ---------- tower (Blender render + floor bands projected from the camera) ---------- */
+const sv=$('#sv'),IW=1448,IH=1086,FL={"B1":{"x0":0.1229,"x1":0.4075,"y0":0.6685,"y1":0.7228},"A1":{"x0":0.4144,"x1":0.8688,"y0":0.6685,"y1":0.7228},"B2":{"x0":0.1229,"x1":0.4075,"y0":0.6142,"y1":0.6685},"A2":{"x0":0.4144,"x1":0.8688,"y0":0.6142,"y1":0.6685},"B3":{"x0":0.1229,"x1":0.4075,"y0":0.5599,"y1":0.6142},"A3":{"x0":0.4144,"x1":0.8688,"y0":0.5599,"y1":0.6142},"B4":{"x0":0.1229,"x1":0.4075,"y0":0.5046,"y1":0.5599},"A4":{"x0":0.4144,"x1":0.8688,"y0":0.5046,"y1":0.5599},"B5":{"x0":0.1229,"x1":0.4075,"y0":0.4512,"y1":0.5046},"A5":{"x0":0.4144,"x1":0.8688,"y0":0.4512,"y1":0.5046},"B6":{"x0":0.1229,"x1":0.4075,"y0":0.3959,"y1":0.4512},"A6":{"x0":0.4144,"x1":0.8688,"y0":0.3959,"y1":0.4512},"APH":{"x0":0.4144,"x1":0.8688,"y0":0.3361,"y1":0.3959}};
+const B=f=>{const r=FL[f];return{x:r.x0*IW,y:r.y0*IH,w:(r.x1-r.x0)*IW,h:(r.y1-r.y0)*IH}};
+let hits='';for(const f in FL){const b=B(f);hits+=`<rect class="hit" data-f="${f}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`}
+sv.innerHTML=`<defs><radialGradient id="dot"><stop offset="0" stop-color="#f4dcae"/><stop offset=".7" stop-color="#c9a065"/><stop offset="1" stop-color="#8f6a37"/></radialGradient></defs>
+<image href="hero2.webp" width="${IW}" height="${IH}"/>
+<rect id="hl" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="1.6" opacity="0"/>
+<line id="lead" stroke="rgba(255,255,255,.75)" stroke-width="1.2" opacity="0"/>
+<circle id="gd" r="13" fill="url(#dot)" opacity="0"/>${hits}`;
+const tip=$('#tip'),hl=$('#hl'),gd=$('#gd'),lead=$('#lead');let cur=null;
+const toSvg=(cx,cy)=>{const p=sv.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(sv.getScreenCTM().inverse())};
+const toScr=(x,y)=>{const p=sv.createSVGPoint();p.x=x;p.y=y;const r=p.matrixTransform(sv.getScreenCTM()),b=$('#tower').getBoundingClientRect();return{x:r.x-b.left,y:r.y-b.top}};
+function showFloor(f,cx){const d=FLOORS[f],b=B(f);cur=f;const mid=b.y+b.h/2;
+ [['x',b.x],['y',b.y],['width',b.w],['height',b.h],['opacity',1]].forEach(([k,v])=>hl.setAttribute(k,v));
+ const x=Math.max(b.x+16,Math.min(b.x+b.w-16,cx??b.x+b.w*.6));gd.setAttribute('cx',x);gd.setAttribute('cy',mid);gd.setAttribute('opacity',1);
+ const flip=toScr(b.x+b.w+80,0).x>innerWidth-330;const tx=flip?b.x-80:b.x+b.w+80;tip.classList.toggle('lft',flip);lead.setAttribute('x1',flip?x-13:x+13);lead.setAttribute('x2',tx);lead.setAttribute('y1',mid);lead.setAttribute('y2',mid);lead.setAttribute('opacity',1);
+ $('#tF').textContent=d.f;$('#tF').previousElementSibling.textContent=d.f==='PH'?'ROOF':'FLOOR';$('#tN').textContent=d.n;$('#tS').textContent=`${d.line} · ${d.carpet} sq ft carpet`;const c=$('#tC');c.textContent=statusTxt(d);c.className='chip';
+ syncPick(f);const p=toScr(tx,mid);tip.style.left=p.x+'px';tip.style.top=p.y+'px';tip.classList.add('show')}
+function hideFloor(){cur=null;[hl,gd,lead].forEach(e=>e.setAttribute('opacity',0));tip.classList.remove('show')}
+const coarse=matchMedia('(pointer:coarse)').matches;
+sv.addEventListener('pointermove',e=>{if(coarse||mode!=='tower')return;const t=e.target.closest('.hit');if(t)showFloor(t.dataset.f,toSvg(e.clientX,e.clientY).x);else hideFloor()});
+sv.addEventListener('pointerleave',()=>{if(!coarse)hideFloor()});
+sv.addEventListener('click',e=>{const t=e.target.closest('.hit');if(!t){if(coarse)hideFloor();return}const f=t.dataset.f;if(coarse&&cur!==f){showFloor(f,toSvg(e.clientX,e.clientY).x);return}openFloor(f)});
+$('#tGo').onclick=()=>cur&&openFloor(cur);
+/* ---------- phone picker ---------- */
+const MOB=matchMedia('(max-aspect-ratio:4/3)'),TWR=$('#tower');let mb='A',mf=null;
+const flc=$('#flc');flc.innerHTML=[1,2,3,4,5,6,'PH'].map(f=>`<button data-mf="${f}" aria-pressed="false" aria-label="${f==='PH'?'Penthouses, rooftop view':'Floor '+f}">${f}</button>`).join('');
+function panTo(k,smooth){if(!MOB.matches)return;const r=FL[k+'1'],tw=$('#tw');TWR.scrollTo({left:(r.x0+r.x1)/2*tw.clientWidth-TWR.clientWidth/2,behavior:smooth?'smooth':'instant'})}
+function syncPick(k){mb=k[0];mf=k.slice(1);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===mb));
+ flc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mf===mf));const d=FLOORS[k];
+ $('#mInfo').innerHTML=`<b>${d.f==='PH'?'Rooftop':'Floor '+d.f} · ${d.n}</b>${d.line} · ${d.carpet} sq ft carpet`;$('#mGo').disabled=false}
+function pickBlock(b,smooth,nopan){mb=b;mf=null;const ph=flc.querySelector('[data-mf="PH"]');ph.disabled=b==='B';document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));flc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));
+ $('#mInfo').innerHTML=`<b>Block ${b} · ${b==='A'?'4 BHK & penthouses':'3 BHK'}</b>Tap a floor number or a floor on the building`;$('#mGo').disabled=true;hideFloor();if(!nopan)panTo(b,smooth)}
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-b]');if(b)pickBlock(b.dataset.b,true)};
+flc.onclick=e=>{const b=e.target.closest('[data-mf]');if(!b)return;const k=mb+b.dataset.mf;panTo(mb,true);showFloor(k)};
+$('#mGo').onclick=()=>{if(mf)openFloor(mb+mf)};
+let st0;TWR.addEventListener('scroll',()=>{clearTimeout(st0);st0=setTimeout(()=>{if(!MOB.matches||mode!=='tower')return;const tw=$('#tw'),c=(TWR.scrollLeft+TWR.clientWidth/2)/tw.clientWidth,nb=c<.41?'B':'A';if(nb!==mb){mb=nb;mf=null;pickBlock(nb,false,true)}},140)},{passive:true});
+requestAnimationFrame(()=>{if(MOB.matches)pickBlock('A',false)});
+
+/* ---------- residence: live 3D model (exported from Blender) + room renders ---------- */
+const planV=$('#plan'),NAMES={living:'Living & Kitchen',bedroom:'Primary Bedroom',bath:'Primary Bath'};
+for(const k in NAMES){const h=document.createElement('button');h.className='hs';h.dataset.room=k;h.dataset.l=NAMES[k];h.setAttribute('aria-label',NAMES[k]);$('#hsl').appendChild(h)}
+$('#zIn').onclick=()=>window.V3?.zoomBy(.75);$('#zOut').onclick=()=>window.V3?.zoomBy(1.33);$('#zFit').onclick=()=>window.V3?.reset();
+if(coarse)$('#zHint').textContent='DRAG TO TURN · PINCH TO ZOOM';
+window.load3D=(()=>{let p;return()=>p||(p=new Promise(res=>{addEventListener('v3ready',()=>res(),{once:true});const s=document.createElement('script');s.type='module';s.textContent=document.getElementById('m3d').textContent+'\nwindow.dispatchEvent(new Event("v3ready"));';document.body.appendChild(s);
+ setTimeout(()=>{if(!window.V3ok){$('#v3').classList.add('nogl');const l=$('#v3load');l.classList.add('err');l.textContent='3D view could not load its script — showing a still image.';res()}},15000)}))})();
+const go3D=()=>window.V3?window.V3.enter():window.load3D().then(()=>window.V3?.enter());
+addEventListener('load',()=>{const kick=()=>window.load3D();'requestIdleCallback' in window?setTimeout(()=>requestIdleCallback(kick,{timeout:2500}),1200):setTimeout(kick,1800)});
+let mode='tower',room=null,floor='A3';
+function fillPanel(){const d=FLOORS[floor];window.__fk=floor;{const fb=document.querySelector('#v3 .fb'),k=floor==='A6'?'ph':floor[0]==='B'?'b':'a';if(fb)fb.src='floor_'+k+'.webp'}$('#pTag').textContent=`BLOCK ${d.blk} · FLOOR ${d.f}`;$('#pName').textContent=d.n;$('#pBd').textContent=d.bd;$('#pBa').textContent=d.carpet;$('#pSf').textContent=d.sbu;$('#pPr').textContent='On request';
+ const desc=$('#pDesc');desc.classList.add('note');desc.textContent=(d.terr?'Top-floor homes with a private terrace above, 1,247–1,383 sq ft. ':'')+'This 3D model is built from the architect’s '+(d.bd===4?'Block A':'Block B')+' floor plan and shows both homes on the floor. Flat A is on the left. Drag to turn it, or pick a room to walk in.';
+ $('#rTag').textContent=`BLOCK ${d.blk} · FLOOR ${d.f} · ${d.bd} BHK`}
+function lock(on){document.body.classList.toggle('locked',on)}
+function openFloor(f){if(f==='APH'){rise();return}if(mode!=='tower')return;floor=f;fillPanel();mode='zoom';scrollTo({top:0,behavior:'instant'});lock(true);
+ const b=B(f),p=toScr(b.x+b.w/2,b.y+b.h/2),tw=$('#tw');tw.style.transformOrigin=`${p.x+$('#tower').scrollLeft}px ${p.y}px`;const Z=1.6;tw.style.transform=`translate(${((innerWidth/2-p.x)*.45).toFixed(1)}px,${((innerHeight/2-p.y)*.45).toFixed(1)}px) scale(${Z})`;tw.classList.add('zoom');tip.classList.remove('show');$('#tower').style.overflowX='hidden';
+ setTimeout(()=>{$('#tower').style.opacity=0;planV.classList.add('on');mode='plan';go3D()},850)}
+const EXP=document.querySelector('.exp');
+function altTo(a,b,ms){const t0=performance.now(),el=$('#altN');const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function rise(){if(mode!=='tower')return;mode='rise';scrollTo({top:0,behavior:'instant'});lock(true);hideFloor();
+ const tw=$('#tw'),Rf=$('#roof');{const b=B('APH'),p=toScr(b.x+b.w/2,b.y+b.h/2);tw.style.transformOrigin=`${p.x+$('#tower').scrollLeft}px ${p.y}px`}$('#rsv').setAttribute('viewBox',innerWidth/innerHeight<1?'520 -150 920 2000':'410 10 1500 844');
+ $('#tower').classList.add('flying');EXP.classList.remove('flydn');void EXP.offsetWidth;EXP.classList.add('flyup');altTo(0,28,1500);tw.classList.add('up');
+ Rf.classList.remove('land');Rf.classList.add('arr');
+ setTimeout(()=>{Rf.classList.add('on')},350);
+ setTimeout(()=>{Rf.classList.remove('arr')},650);
+ setTimeout(()=>{$('#tower').style.opacity=0;$('#tower').classList.remove('flying');mode='roof';Rf.classList.add('land')},1250);
+ setTimeout(()=>EXP.classList.remove('flyup'),1800)}
+function descend(){if(mode!=='roof')return;mode='rise';const Rf=$('#roof'),tw=$('#tw');Rf.classList.remove('hidep');
+ $('#tower').classList.add('flying');EXP.classList.remove('flyup');void EXP.offsetWidth;EXP.classList.add('flydn');altTo(28,0,1300);Rf.classList.remove('land');Rf.classList.add('arr');
+ $('#tower').style.opacity='';
+ setTimeout(()=>{Rf.classList.remove('on');tw.classList.remove('up','zoom');tw.style.transform='';lock(false)},500);
+ setTimeout(()=>{Rf.classList.remove('arr');mode='tower';EXP.classList.remove('flydn');$('#tower').classList.remove('flying')},1600)}
+$('#roofDown').onclick=descend;$('#rw').onclick=()=>{if(mode==='roof')$('#roof').classList.toggle('hidep')};$('#rhint').onclick=()=>$('#roof').classList.remove('hidep');
+$('#roof3d').onclick=()=>{if(mode!=='roof')return;floor='A6';fillPanel();$('#roof').classList.remove('on');planV.classList.add('on');mode='plan';go3D()};
+function backTower(){$('#roof').classList.remove('on','arr','land','hidep');$('#tw').classList.remove('up');exitRoom(true);window.V3?.reset(true);window.V3?.leave();planV.classList.remove('on');$('#tower').style.opacity='';$('#tower').style.overflowX='';const tw=$('#tw');tw.style.transform='';tw.classList.remove('zoom');mode='tower';hideFloor();lock(false)}
+function showRoom(k){const rv=planV.classList.contains('render');document.querySelectorAll('.rimg').forEach(i=>i.classList.toggle('on',rv&&i.dataset.r===k));$('#rvBtn').setAttribute('aria-pressed',rv);$('#rvBtn').textContent=rv?'3D WALKTHROUGH':'RENDERED VIEW';$('#rName').textContent=NAMES[k];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===k))}
+function enterRoom(k){const can3d=!!(window.V3&&window.V3.ready()&&!$('#v3').classList.contains('nogl'));
+ if(mode==='room'){room=k;if(can3d)window.V3.walk(k);showRoom(k);return}room=k;mode='room';
+ if(!can3d)planV.classList.add('render');
+ if(can3d){window.V3.walk(k);planV.classList.add('room','walk');showRoom(k)}else{planV.classList.add('room');showRoom(k)}}
+$('#rvBtn').onclick=e=>{e.stopPropagation();if(!room)return;if($('#v3').classList.contains('nogl'))return;planV.classList.toggle('render');showRoom(room)};
+if(coarse)$('#wHint').textContent='DRAG TO LOOK · DOUBLE-TAP TO WALK THERE';
+function exitRoom(silent){room=null;planV.classList.remove('room','walk','render');window.V3?.unwalk();document.querySelectorAll('.rimg').forEach(i=>i.classList.remove('on'));if(!silent){mode='plan';window.V3?.undive()}}
+planV.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)enterRoom(b.dataset.room)});
+$('#backPlan').onclick=()=>exitRoom();$('#backTower').onclick=backTower;
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mode==='roof'){descend();return}if(mode==='room')exitRoom();else if(mode==='plan')backTower()});
+$('#homeLink').onclick=e=>{if(mode!=='tower'){e.preventDefault();backTower()}};
+$('#navPent').onclick=e=>{e.preventDefault();if(mode!=='tower')backTower();setTimeout(rise,mode==='tower'?0:700)};
+addEventListener('resize',()=>{if(cur&&mode==='tower')showFloor(cur,+gd.getAttribute('cx'))});
+
+/* ---------- sections ---------- */
+const RT=[
+ {tab:'4 BHK · BLOCK A',big:'4 BHK',lbl:'BLOCK A · FLOORS 1–5',img:'c_a.webp',t:'Four-bedroom homes, two per floor',d:'Large living and dining spaces, four bedrooms, generous balconies and a private sit-out of up to 178 sq ft, on floors 1 to 5 of Block A.',
+  rows:[['Carpet area','2,025','2,032'],['Balcony','233','243'],['Built-up area','2,400','2,410'],['Private sit-out','163–178','163–178'],['Super built-up','3,363–3,378','3,377–3,392',1]],bar:[2032,3392],fl:['A1','A2','A3','A4','A5'],go:'A3'},
+ {tab:'3 BHK · BLOCK B',big:'3 BHK',lbl:'BLOCK B · FLOORS 1–6',img:'c_b.webp',t:'Three-bedroom homes, two per floor',d:'A compact, efficient plan with a balcony and a terrace area, on all six floors of Block B.',
+  rows:[['Carpet area','1,129','1,129'],['Balcony','67','116'],['Built-up area','1,295','1,344'],['Terrace (SBUA)','120','51'],['Total super built-up','1,847','1,843',1]],bar:[1129,1847],fl:['B1','B2','B3','B4','B5','B6'],go:'B3'},
+ {tab:'PENTHOUSE',big:'PH',lbl:'BLOCK A · 6TH FLOOR + ROOF',img:'c_pool.webp',t:'Two penthouses with private terraces',d:'The 6th floor of Block A, each four-bedroom home with its own terrace on the roof above, steps from the rooftop pool and garden.',
+  rows:[['Carpet area','2,025','2,032'],['Private sit-out','163','163'],['Super built-up','3,363','3,377'],['Private terrace (SBU)','1,383','1,247',1]],bar:[2032,3377],fl:['A6'],go:'APH'}];
+{let ri=-1;const ph=$('#rph');ph.insertAdjacentHTML('afterbegin',[...new Set(RT.map(r=>r.img))].map(f=>`<img src="${f}" data-f="${f}" alt="" loading="lazy">`).join(''));
+ $('#rtabs').innerHTML=RT.map((r,i)=>`<button role="tab" data-r="${i}" aria-selected="false">${r.tab}</button>`).join('');
+ const ALL=[];for(let f=6;f>=1;f--)ALL.push('A'+f,'B'+f);
+ const setR=i=>{if(i===ri)return;ri=i;const r=RT[i];
+  document.querySelectorAll('#rtabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.r===i));
+  const cur=ph.querySelector('img.on');if(!cur||cur.dataset.f!==r.img){ph.querySelectorAll('img.was').forEach(m=>m.classList.remove('was'));if(cur){cur.classList.remove('on');cur.classList.add('was')}ph.querySelector(`img[data-f="${r.img}"]`).classList.add('on')}
+  $('#rBig').textContent=r.big;$('#rLbl').textContent=r.lbl;$('#rTitle').textContent=r.t;$('#rDesc').textContent=r.d;
+  $('#rSpec').innerHTML=r.rows.map(x=>`<tr${x[3]?' class="hi"':''}><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('');
+  const mx=3500;$('#rBar').innerHTML=`<div>CARPET<i style="--w:0%"></i></div><div>SUPER BUILT-UP<i style="--w:0%"></i></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const is=$('#rBar').querySelectorAll('i');is[0].style.setProperty('--w',(r.bar[0]/mx*100)+'%');is[1].style.setProperty('--w',(r.bar[1]/mx*100)+'%')}));
+  $('#rMini').innerHTML='<small>B</small><small>A</small>'+ALL.map(k=>k[0]).map((_,n)=>{const k=ALL[n%2===0?n+1:n-1];return k}).map(k=>{const lit=r.fl.includes(k);return `<button ${lit?'':'disabled '}class="${lit?'lit':''}" style="--o:${k.slice(1)}" data-k="${k}" aria-label="Block ${k[0]} floor ${k.slice(1)}">${k.slice(1)}</button>`}).join('');
+  $('#rGo').textContent=r.go==='APH'?'VIEW FROM THE ROOF ↑':`EXPLORE IN 3D · BLOCK ${r.go[0]} FLOOR ${r.go.slice(1)}`;$('#rGo').dataset.k=r.go};
+ setR(0);$('#rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(b)setR(+b.dataset.r)};
+ const go=k=>{scrollTo({top:0,behavior:'smooth'});setTimeout(()=>openFloor(k==='A6'?'APH':k),650)};
+ $('#rGo').onclick=()=>go($('#rGo').dataset.k);$('#rMini').onclick=e=>{const b=e.target.closest('button.lit');if(b)go(b.dataset.k)}}
+const AM=[['Swimming pool','A rooftop pool for an evening swim, with loungers on the deck around it.','a_pool.webp'],['Terrace garden','A vast covered terrace with palms and rainwater harvesting, made for hosting.','a_terrace.webp'],['Gymnasium','A compact, complete fitness centre with cardio and strength equipment and big windows.','a_gym.webp'],['Yoga deck','A quiet garden lawn to start each day with balance.','a_yoga.webp'],['Kids’ play area','A safe, colourful play zone with a slide, spinners and seating for parents.','a_kids.webp'],['Senior citizen sit-out','A shaded gazebo for quiet mornings and warm evening conversations.','a_gazebo.webp'],['Multipurpose hall','A glass-roofed hall on the roof for gatherings, celebrations and residents’ meetings.','a_hall.webp'],['EV charging station','Charging points for residents’ electric cars.','a_ev.webp'],['Smart access and 24×7 CCTV','App-based visitor and unit access, cameras on the lobby and corridors.','a_security.webp'],['2 lifts per block','Two 8-person KONE or Thyssenkrupp lifts in each block, with 100% DG backup.','a_lifts.webp']];
+{const IM=[...new Set(AM.map(a=>a[2]))];$('#amimg').innerHTML=IM.map(f=>`<img src="${f}" data-f="${f}" alt="" loading="lazy">`).join('')+'<div class="amcap" id="amcap"></div>';
+ $('#am').innerHTML=AM.map((a,i)=>`<li><button data-a="${i}" aria-pressed="false"><i></i><b>${a[0]}</b><span>${a[1]}</span></button></li>`).join('');
+ let ai=-1;const setA=i=>{if(i===ai)return;ai=i;const a=AM[i];const cur=document.querySelector('#amimg img.on');if(!cur||cur.dataset.f!==a[2]){document.querySelectorAll('#amimg img.was').forEach(m=>m.classList.remove('was'));if(cur){cur.classList.remove('on');cur.classList.add('was');cur.style.zIndex=0}const nx=document.querySelector(`#amimg img[data-f="${a[2]}"]`);nx.style.zIndex=1;nx.classList.add('on')}document.querySelectorAll('.aml button').forEach(b=>{const on=+b.dataset.a===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#amcap').innerHTML=`<small>AMENITIES · ${i+1} OF ${AM.length}</small><span class="t"><span>${a[0]}</span></span>`};
+ setA(0);const L=$('#am');L.addEventListener('mouseover',e=>{const b=e.target.closest('[data-a]');if(b)setA(+b.dataset.a)});L.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)setA(+b.dataset.a)});
+ let aio;const mkIO=()=>{aio?.disconnect();const H=innerHeight,mob=innerWidth<=860;let rm='-48% 0px -48% 0px';
+  if(mob){const top=56+$('#amimg').offsetHeight;rm=`-${top+10}px 0px -${Math.max(0,H-top-90)}px 0px`}
+  aio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setA(+e.target.dataset.a)}),{rootMargin:rm});L.querySelectorAll('button').forEach(b=>aio.observe(b))};
+ mkIO();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mkIO,200)})}
+
+/* ---------- scroll effects ---------- */
+const io0=[];
+document.querySelectorAll('.band h2.big').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="transition-delay:${i*70}ms">${w}</span></span>`).join(' ');io0.push(h)});
+document.querySelectorAll('#tourSec h2.big .w>span').forEach(s=>{if(/^(site|visit)$/.test(s.textContent))s.classList.add('acc')});
+document.querySelectorAll('.introx h2.big .w>span').forEach(s=>{if(s.textContent.includes('atmosphere'))s.classList.add('acc')});
+document.querySelectorAll('.lead,.figs>div,.dl>div,.dl>h3,#tourForm').forEach(e=>e.classList.add('rv'));
+document.querySelectorAll('.figs>div,.am>div,.cards>.card,.dl>div').forEach(g=>{const i=[...g.parentNode.children].indexOf(g);g.style.transitionDelay=Math.min(i,8)*70+'ms'});
+const cnt=b=>{const n=+b.dataset.n,sf=b.dataset.s||'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+sf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll?.('[data-n]').forEach(cnt);io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.reveal').forEach(e=>io.observe(e));io0.forEach(e=>io.observe(e));
+const par=[...document.querySelectorAll('[data-par]')],gimgs=[...document.querySelectorAll('.gal img')],bar=document.createElement('div');bar.className='pbar';document.body.appendChild(bar);let pq=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function onScroll(){pq=0;const y=scrollY,H=innerHeight;document.querySelector('.hdr').classList.toggle('sc',y>40);bar.style.transform=`scaleX(${(y/Math.max(1,document.documentElement.scrollHeight-H)).toFixed(4)})`;if(RM)return;
+ {const k=mode==='tower'?Math.min(1,y/H):0;sv.style.transform=k?`translateY(${(k*H*.28).toFixed(1)}px) scale(${(1+k*.14).toFixed(4)})`:'';sv.style.opacity=k?(1-k*.7).toFixed(3):'';const ht=document.querySelector('.herot');if(ht)ht.style.opacity=k?Math.max(0,1-k*2.5):''}
+ for(const p of par){const r=p.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const c=(r.top+r.height/2-H/2)/H;(p.classList.contains('ph')?p.firstElementChild:p).style.transform=`translateY(${(c*-60).toFixed(1)}px)`}
+ for(const g of gimgs){const r=g.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const t=Math.min(1,Math.max(0,(H-r.top)/(H+r.height)));g.style.transform=`scale(${(1.22-t*.22).toFixed(4)})`}}
+addEventListener('scroll',()=>{if(!pq)pq=requestAnimationFrame(onScroll)},{passive:true});
+
+/* ---------- location tabs ---------- */
+{const DT=[[['GNRC Hospital',2],['Dispur Police Station',2],['Dispur Fire Station',2],['Down Town Hospital',3.5],['GMCH',6]],[['Railway Station',5.5],['ISBT',10],['LGBI Airport',32]],[['National Public School',5.5],['Royal Global University',10],['Sanskriti Gurukul',14]]];
+ const show=t=>{$('#dlist').innerHTML=DT[t].map((d,i)=>`<div class="drow" style="animation-delay:${i*80}ms;--w:${(Math.log(1+d[1])/Math.log(33)*100).toFixed(1)}%"><span>${d[0]}</span><b>${d[1]}<small>km</small></b><em></em></div>`).join('');document.querySelectorAll('.ltabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t))};
+ show(0);document.querySelector('.ltabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(+b.dataset.t)}}
+
+
+/* ---------- floor plans ---------- */
+{const PL=[['BLOCK A · 4 BHK','plan_a.webp','Block A · floors 1, 3 and 5','Two 4 BHK homes per floor · carpet 2,025 / 2,032 sq ft · super built-up 3,378 / 3,392 sq ft','Floors 2 and 4 share this layout, with a slightly smaller private sit-out (163 sq ft).'],
+ ['PENTHOUSE · 6TH FLOOR','plan_ph.webp','Block A · 6th floor (penthouses)','Two 4 BHK penthouses · super built-up 3,363 / 3,377 sq ft','Each has a private terrace above: 1,383 sq ft (Flat A) and 1,247 sq ft (Flat B).'],
+ ['BLOCK B · 3 BHK','plan_b.webp','Block B · floors 1, 3 and 5','Two 3 BHK homes per floor · carpet 1,129 sq ft · total super built-up 1,847 / 1,843 sq ft','Floors 2, 4 and 6 share this layout.'],
+ ['TERRACE','plan_terrace.webp','Terrace level · both blocks','Rooftop pool, terrace gardens, yoga deck and the glass-roofed hall','Private penthouse terraces: 1,383 and 1,247 sq ft.']];
+ let pi=0;const show=i=>{pi=i;const p=PL[i],im=$('#pimg');im.style.opacity=0;setTimeout(()=>{im.src=p[1];im.alt='Floor plan: '+p[2];im.style.opacity=1},200);
+  $('#pmeta').innerHTML=`<span><b>${p[2]}</b><br>${p[3]}</span><span>${p[4]}</span>`;document.querySelectorAll('#ptabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.p===i))};
+ $('#ptabs').innerHTML=PL.map((p,i)=>`<button role="tab" data-p="${i}" aria-selected="false">${p[0]}</button>`).join('');show(0);
+ $('#ptabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)show(+b.dataset.p)};
+ const lb=$('#lb'),open=()=>{$('#lbImg').src=PL[pi][1];$('#lbImg').alt='Floor plan: '+PL[pi][2];lb.classList.add('on');document.body.style.overflow='hidden';$('#lbX').focus()},close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+ $('#pcard').onclick=open;$('#pcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};$('#lbX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+ let dg=null;lb.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.id==='lbX')return;dg={x:e.clientX,y:e.clientY,l:lb.scrollLeft,t:lb.scrollTop}});addEventListener('pointermove',e=>{if(dg){lb.scrollLeft=dg.l-(e.clientX-dg.x);lb.scrollTop=dg.t-(e.clientY-dg.y)}});addEventListener('pointerup',()=>dg=null)}
+/* ---------- payment plan ---------- */
+{const PY=[['On booking','Application amount'],['On agreement','Sale agreement signed'],['Piling and foundation','Pile foundation complete'],['Ground-floor roof','Roof slab cast'],['2nd-floor roof','Roof slab cast'],['4th-floor roof','Roof slab cast'],['6th-floor roof','Top slab cast'],['Brickwork','All walls complete'],['Tiling','Flooring and tiles complete'],['Before handover','Keys to your home']];
+ const L=$('#pps');L.insertAdjacentHTML('beforeend',PY.map((p,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span><span class="t">${p[0]}<small>${p[1]}</small></span><span class="p">10%</span></button></li>`).join(''));
+ const svg=document.querySelector('.pbsvg'),bs=[...L.querySelectorAll('button')];let pi=-1;
+ const setP=i=>{if(i===pi)return;pi=i;const n=i+1;bs.forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('cur',k===i)});
+  svg.querySelectorAll('.pst').forEach(g=>g.classList.toggle('show',+g.dataset.s<=n));svg.classList.toggle('brick',n>=8);svg.classList.toggle('lit',n>=9);svg.classList.toggle('done',n>=10);
+  $('#pfg').style.strokeDashoffset=(201*(1-n/10)).toFixed(1);$('#pPct').textContent=n*10+'%';$('#pLbl').textContent='paid in total · '+PY[i][0].toLowerCase();
+  const b=bs[i],top=bs[0].offsetTop+22;$('#pfill').style.height=Math.max(0,b.offsetTop+22-top)+'px'};
+ setP(0);L.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)setP(+b.dataset.i)});L.addEventListener('mouseover',e=>{const b=e.target.closest('[data-i]');if(b&&matchMedia('(hover:hover)').matches)setP(+b.dataset.i)});
+ const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setP(+e.target.dataset.i)}),{rootMargin:'-46% 0px -46% 0px'});bs.forEach(b=>pio.observe(b))}
+/* ---------- EMI ---------- */
+{const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),PR={A:12000000,B:6500000,P:16000000};
+ const calc=()=>{const P=Math.max(0,+$('#ePrice').value||0),d=+$('#eDown').value,r=+$('#eRate').value,y=+$('#eYrs').value;
+  $('#oDown').textContent=d+'%';$('#oRate').textContent=r.toFixed(2)+'%';$('#oYrs').textContent=y+' years';
+  const L=P*(1-d/100),m=r/1200,n=y*12,E=m?L*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1):L/n,T=E*n,I=T-L;
+  $('#eEmi').textContent=L>0?inr(E):'–';$('#eLoan').textContent=inr(L);$('#eDP').textContent=inr(P-L);$('#eInt').textContent=inr(I);$('#eTot').textContent=inr(T);
+  $('#bP').style.flexGrow=L;$('#bI').style.flexGrow=Math.max(I,0)};
+ ['ePrice','eDown','eRate','eYrs'].forEach(id=>$('#'+id).addEventListener('input',calc));$('#eHome').onchange=e=>{$('#ePrice').value=PR[e.target.value];calc()};calc()}
+/* ---------- WhatsApp enquiry ---------- */
+{const WA='916026001000',a=$('#waGo'),f=$('#waf');const upd=()=>{const L=['Hello Trinity Projects, I am interested in Trinity Atmos.',$('#fRes').value&&'Interested in: '+$('#fRes').value,$('#fName').value.trim()&&'Name: '+$('#fName').value.trim(),$('#fTel').value.trim()&&'Phone: '+$('#fTel').value.trim(),$('#fMail').value.trim()&&'Email: '+$('#fMail').value.trim(),$('#fDate').value&&'Preferred site-visit date: '+$('#fDate').value,$('#fMsg').value.trim()].filter(Boolean);a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'))};
+ $('#tourForm').addEventListener('input',upd);$('#tourForm').addEventListener('change',upd);upd();
+ f.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Trinity Projects, I would like to know more about Trinity Atmos.');
+ const ex=document.querySelector('.exp'),tour=$('#tourSec');let fq=0;addEventListener('scroll',()=>{if(fq)return;fq=requestAnimationFrame(()=>{fq=0;const t=tour.getBoundingClientRect();const inHero=ex.getBoundingClientRect().bottom>innerHeight*.5,mob=matchMedia('(max-aspect-ratio:4/3)').matches;f.classList.toggle('on',!(t.top<innerHeight&&t.bottom>0));f.classList.toggle('ico',inHero&&mob);f.style.setProperty('--wab',inHero&&mob?(($('#mpick')?.offsetHeight||200)+12)+'px':'22px')})},{passive:true});requestAnimationFrame(()=>dispatchEvent(new Event('scroll')));
+ ['pointerdown','focus','mouseenter','touchstart'].forEach(ev=>a.addEventListener(ev,upd,{passive:true}));}
+
+/* ---------- tour form ---------- */
+document.querySelectorAll('[data-tour]').forEach(b=>b.addEventListener('click',()=>{if(b.hasAttribute('data-from-plan')){const d=FLOORS[floor];const sel=$('#fRes');[...sel.options].forEach(o=>o.selected=o.text===d.n);$('#fMsg').value=`Please send the floor plan and price for ${d.n}, floor ${d.f}.`}
+ if(mode!=='tower')backTower();setTimeout(()=>{$('#tourSec').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fName').focus({preventScroll:true}),600)},mode==='tower'?0:500)}));
+$('#tourForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),m=$('#fMail').value.trim(),ok=$('#ok');
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)){ok.textContent='Please add your name and a valid email.';return}
+ ok.textContent=`Thank you, ${n}. In the live site this goes to the Trinity sales team; this preview does not send it anywhere yet.`;e.target.reset()});
+}
+</script>
+<script type="text/x-deferred-3d" id="m3d">
+import * as THREE from './js/three.module.min.js';
+import {GLTFLoader} from './js/GLTFLoader.js';
+import {RoomEnvironment} from './js/RoomEnvironment.js';
+window.V3ok=true;
+const $=s=>document.querySelector(s),wrap=$('#v3'),cvs=$('#c3'),ld=$('#v3load');
+const fail=e=>{wrap.classList.add('nogl');ld.hidden=false;ld.classList.add('err');ld.textContent='3D view could not start'+(e&&e.message?': '+e.message:'')+' — showing a still image.';console.error(e)};
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true})}catch(e){fail()}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const sun=new THREE.DirectionalLight(0xfff0da,2.6);sun.position.set(-3,16,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0003;sun.shadow.normalBias=.03;
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:60});sun.target.position.set(7.5,0,3.3);scene.add(sun,sun.target);
+scene.add(new THREE.HemisphereLight(0xbcd0ff,0x3a2c1e,.55));
+const shadowPlane=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.4}));shadowPlane.rotation.x=-Math.PI/2;shadowPlane.position.set(7.5,-.42,3.3);shadowPlane.receiveShadow=true;scene.add(shadowPlane);
+/* procedural textures for the materials Blender couldn't export */
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function tex(draw){const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const shadeHex=(c,k)=>'#'+c.clone().multiplyScalar(k).getHexString();
+function wood(c){return tex(g=>{for(let i=0;i<8;i++){g.fillStyle=shadeHex(c,.9+R()*.2);g.fillRect(0,i*64,512,64);g.fillStyle='rgba(60,35,15,.35)';g.fillRect(0,i*64,512,1.5);const off=R()*512;g.fillRect(off,i*64,1.5,64)}
+ g.globalAlpha=.12;for(let k=0;k<260;k++){g.strokeStyle=R()<.5?'#5a3a1c':'#f3dcb8';g.lineWidth=.6+R()*1.2;g.beginPath();const y=R()*512;g.moveTo(0,y);for(let x=0;x<=512;x+=32)g.lineTo(x,y+Math.sin(x*.02+k)*2.5);g.stroke()}})}
+function stone(c){return tex(g=>{g.fillStyle=shadeHex(c,1);g.fillRect(0,0,512,512);for(let k=0;k<500;k++){g.fillStyle=R()<.5?`rgba(255,250,240,${R()*.12})`:`rgba(120,90,60,${R()*.1})`;g.beginPath();g.ellipse(R()*512,R()*512,10+R()*60,2+R()*7,0,0,7);g.fill()}})}
+function cloth(c){return tex(g=>{g.fillStyle=shadeHex(c,1);g.fillRect(0,0,512,512);for(let k=0;k<9000;k++){g.fillStyle=R()<.5?'rgba(255,255,255,.12)':'rgba(0,0,0,.07)';g.fillRect(R()*512,R()*512,2,2)}})}
+const KIND={Sofa:[cloth,3],Cushion:[cloth,3],Throw:[cloth,3],Rug:[cloth,2],Floor:[wood,.45],Oak:[wood,.9],OakL:[wood,.9],DoorOak:[wood,.9],Trav:[stone,.6],Stone:[stone,.8],Boucle:[cloth,3],Linen:[cloth,3],Sheet:[cloth,3],Jute:[cloth,2]};
+function boxUV(geo,s){const p=geo.attributes.position,n=geo.attributes.normal;if(!n)return;const uv=new Float32Array(p.count*2);
+ for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;
+  if(ay>=ax&&ay>=az){u=p.getX(i);v=p.getZ(i)}else if(ax>=az){u=p.getZ(i);v=p.getY(i)}else{u=p.getX(i);v=p.getY(i)}uv[i*2]=u*s;uv[i*2+1]=v*s}
+ geo.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
+const cache={},glassM=new THREE.MeshPhysicalMaterial({color:0xd6e6ff,transparent:true,opacity:.16,roughness:.05,metalness:0,depthWrite:false,envMapIntensity:1.2});
+/* camera rig */
+const cam=new THREE.PerspectiveCamera(30,1,.05,300),C=new THREE.Vector3(7.5,.6,3.3);
+const HP={living:new THREE.Vector3(6.075,.9,2.25),bedroom:new THREE.Vector3(1.5,.9,2.1),bath:new THREE.Vector3(3.075,.9,5.25)};
+const DEF={az:Math.atan2(-7.9,12.9),el:.98},KMIN=.4,KMAX=1.15;let RAD=8.6,model=null,active=false,paused=false;
+const base={...DEF},hov={az:0,el:0},st={k:1,t:C.clone()},cur={az:DEF.az,el:DEF.el,k:1,t:C.clone()};
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+ if(w>=900)cam.setViewOffset(w,h,Math.min(190,w*.13),0,w,h);else cam.setViewOffset(w,h,0,h*.17,w,h);cam.updateProjectionMatrix()}
+function fit(){const w=wrap.clientWidth,h=wrap.clientHeight,ew=w>=900?w-400:w,eh=w>=900?h-60:h*.58,vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*ew/eh);return RAD/Math.sin(Math.min(vf*eh/h,hf)/2)}
+addEventListener('resize',size);
+/* input: hover turns, drag rotates, wheel/pinch zooms toward the cursor */
+const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.5),bb=new THREE.Box3();
+function aimAt(cx,cy){const r=cvs.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1),cam);const p=new THREE.Vector3();if(!ray.ray.intersectPlane(plane,p))return;p.clamp(bb.min,bb.max);p.y=.5;const f=Math.max(0,(1-st.k)/(1-KMIN))*.8;st.t.copy(C).lerp(p,f)}
+function zoomTo(k,cx,cy){st.k=Math.max(KMIN,Math.min(KMAX,k));if(st.k>=.98)st.t.copy(C);else if(cx!=null)aimAt(cx,cy);else st.t.lerp(C,.25)}
+const ptr=new Map();let drag=null,pinch=null;window.V3moved=0;
+cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});window.V3moved=0;
+ if(W.on){drag={x:e.clientX,y:e.clientY,yaw:W.tyaw,pitch:W.tpitch};pinch=null;return}
+ if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:st.k,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null}else drag={x:e.clientX,y:e.clientY,az:base.az,el:base.el}});
+cvs.addEventListener('pointermove',e=>{if(W.on){if(!drag||!ptr.has(e.pointerId))return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;window.V3moved=Math.max(window.V3moved,Math.hypot(dx,dy));W.tyaw=drag.yaw+dx*.0045;W.tpitch=Math.max(-.9,Math.min(.9,drag.pitch+dy*.0035));return}
+ if(e.pointerType==='mouse'&&!ptr.size){const r=cvs.getBoundingClientRect();hov.az=-((e.clientX-r.left)/r.width-.5)*1.1;hov.el=((e.clientY-r.top)/r.height-.5)*.35;return}
+ if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&ptr.size===2){const[a,b]=[...ptr.values()];zoomTo(pinch.k*pinch.d/Math.hypot(a.x-b.x,a.y-b.y),pinch.cx,pinch.cy);window.V3moved=99;return}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;window.V3moved=Math.max(window.V3moved,Math.hypot(dx,dy));base.az=drag.az-dx*.007;base.el=Math.max(.22,Math.min(1.45,drag.el+dy*.005))});
+const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)drag=null};cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',up);
+cvs.addEventListener('pointerleave',()=>{hov.az=hov.el=0});
+cvs.addEventListener('wheel',e=>{e.preventDefault();if(W.on){stepW(-e.deltaY*.004,0);return}zoomTo(st.k*Math.exp(e.deltaY*.0012),e.clientX,e.clientY)},{passive:false});
+cvs.addEventListener('dblclick',e=>{if(W.on){walkTo(e.clientX,e.clientY);return}st.k<.98?api.reset():zoomTo(.55)});
+let lastTap=0;cvs.addEventListener('pointerup',e=>{if(!W.on||e.pointerType==='mouse'||window.V3moved>8)return;const t=Date.now();if(t-lastTap<350)walkTo(e.clientX,e.clientY);lastTap=t});
+/* ---- walkthrough: first-person camera inside the home ---- */
+const EYE=1.55,W={on:false,p:new THREE.Vector3(),tp:new THREE.Vector3(),yaw:0,pitch:0,tyaw:0,tpitch:0,keys:{}};
+const ROOMS={living:{p:[0,0],t:[0,1]},bedroom:{p:[0,0],t:[0,1]},bath:{p:[0,0],t:[0,1]}};const CFG={"a":{"hp":{"living":[-7.0,-0.1],"bedroom":[-11.37,4.84],"bath":[-13.08,2.84]},"rooms":{"living":{"p":[-7.0,2.56],"t":[-7.57,-2.38]},"bedroom":{"p":[-9.28,5.22],"t":[-12.32,5.03]},"bath":{"p":[-12.7,2.56],"t":[-13.65,3.32]}}},"ph":{"hp":{"living":[-7.0,-0.1],"bedroom":[-11.37,4.84],"bath":[-13.08,2.84]},"rooms":{"living":{"p":[-7.0,2.56],"t":[-7.57,-2.38]},"bedroom":{"p":[-9.28,5.22],"t":[-12.32,5.03]},"bath":{"p":[-12.7,2.56],"t":[-13.65,3.32]}}},"b":{"hp":{"living":[3.21,-6.48],"bedroom":[7.96,-6.98],"bath":[-3.24,-7.48]},"rooms":{"living":{"p":[3.46,-4.48],"t":[3.46,-7.98]},"bedroom":{"p":[6.96,-5.48],"t":[8.46,-7.98]},"bath":{"p":[-3.24,-6.6],"t":[-3.24,-8.48]}}}};let curKey=null,wallsObj=null;
+const clampW=v=>{v.x=Math.max(bb.min.x+.3,Math.min(bb.max.x-.3,v.x));v.z=Math.max(bb.min.z+.3,Math.min(bb.max.z-.3,v.z));v.y=EYE;return v};
+function stepW(fwd,side){const sy=Math.sin(W.tyaw),cy=Math.cos(W.tyaw);W.tp.x+=sy*fwd+cy*side;W.tp.z+=-cy*fwd+sy*side;clampW(W.tp)}
+function walkTo(cx,cy){const r=cvs.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1),cam);const hit=ray.intersectObject(model,true).find(h=>h.face&&h.face.normal.y>.7||h.point.y<.3);
+ if(hit){W.tp.set(hit.point.x,EYE,hit.point.z);clampW(W.tp)}}
+addEventListener('keydown',e=>{if(!W.on||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){W.keys[k]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{delete W.keys[e.key.toLowerCase()]});
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(15.2,6.8),new THREE.MeshStandardMaterial({color:0xeeeae2,roughness:.9,side:THREE.DoubleSide}));ceil.rotation.x=Math.PI/2;ceil.position.set(7.5,2.9,3.3);ceil.visible=false;ceil.castShadow=true;scene.add(ceil);
+const lamps=[[6.2,1.9],[10.4,1.8],[1.8,1.9],[3.1,5.3]].map(([x,z])=>{const l=new THREE.PointLight(0xffd7a8,7,9,2);l.position.set(x,2.6,z);l.visible=false;scene.add(l);return l});
+const sky=(()=>{const c=document.createElement('canvas');c.width=16;c.height=512;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,512);[[0,'#14234a'],[.42,'#3b5287'],[.5,'#c9a7a6'],[.53,'#7d8fbc'],[.62,'#2c4373'],[1,'#0b1730']].forEach(([o,cl])=>gr.addColorStop(o,cl));g.fillStyle=gr;g.fillRect(0,0,16,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+function setWalkScene(on){if(wallsObj)wallsObj.forEach(o=>o.scale.y=on?1:.42);ceil.visible=on;lamps.forEach(l=>l.visible=on);scene.background=on?sky:null;shadowPlane.visible=!on;cam.fov=on?68:30;if(on)cam.clearViewOffset();else size();cam.updateProjectionMatrix()}
+let lastT=performance.now();
+function walkTick(){const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(document.getElementById('plan').classList.contains('render'))return;
+ const sp=2.2*dt,kp=1-Math.exp(-dt*3.2),ka=1-Math.exp(-dt*4.5);if(W.keys.w||W.keys.arrowup)stepW(sp,0);if(W.keys.s||W.keys.arrowdown)stepW(-sp,0);if(W.keys.a)stepW(0,-sp);if(W.keys.d)stepW(0,sp);if(W.keys.arrowleft)W.tyaw-=1.4*dt;if(W.keys.arrowright)W.tyaw+=1.4*dt;
+ W.p.lerp(W.tp,kp);W.yaw+=(W.tyaw-W.yaw)*ka;W.pitch+=(W.tpitch-W.pitch)*ka;
+ cam.position.copy(W.p);cam.lookAt(W.p.x+Math.sin(W.yaw)*Math.cos(W.pitch),W.p.y-Math.sin(W.pitch),W.p.z-Math.cos(W.yaw)*Math.cos(W.pitch));renderer.render(scene,cam)}
+/* loop */
+const tmp=new THREE.Vector3();
+function tick(){requestAnimationFrame(tick);if(!active||!model)return;if(W.on){walkTick();return}lastT=performance.now();if(paused)return;
+ const a=base.az+hov.az,el=Math.max(.2,Math.min(1.5,base.el+hov.el)),f=api.diving?.045:.085;
+ cur.az+=(a-cur.az)*f;cur.el+=(el-cur.el)*f;cur.k+=(st.k-cur.k)*f;cur.t.lerp(st.t,f);
+ const d=fit()*cur.k;cam.position.set(cur.t.x+d*Math.cos(cur.el)*Math.sin(cur.az),cur.t.y+d*Math.sin(cur.el),cur.t.z+d*Math.cos(cur.el)*Math.cos(cur.az));cam.lookAt(cur.t);
+ renderer.render(scene,cam);
+ const r=cvs.getBoundingClientRect();document.querySelectorAll('#hsl .hs').forEach(h=>{tmp.copy(HP[h.dataset.room]).project(cam);h.style.left=(tmp.x+1)/2*r.width+'px';h.style.top=(1-tmp.y)/2*r.height+'px';h.style.visibility=tmp.z<1?'':'hidden'})}
+const api={diving:false,
+ ready(){return !!model},
+ walk(k){if(!model)return false;const R=ROOMS[k],first=!W.on;if(first){W.p.copy(cam.position);const d=new THREE.Vector3();cam.getWorldDirection(d);W.yaw=Math.atan2(d.x,-d.z);W.pitch=-Math.asin(Math.max(-1,Math.min(1,d.y)))}
+  W.tp.set(R.p[0],EYE,R.p[1]);if(!first){W.p.set(R.p[0]+(W.p.x-R.p[0])*.35,EYE,R.p[1]+(W.p.z-R.p[1])*.35)}let ty=Math.atan2(R.t[0]-R.p[0],-(R.t[1]-R.p[1]));while(ty-W.yaw>Math.PI)ty-=2*Math.PI;while(ty-W.yaw<-Math.PI)ty+=2*Math.PI;W.tyaw=ty;W.tpitch=.05;W.on=true;paused=false;api.diving=false;setWalkScene(true);return true},
+ unwalk(){if(!W.on)return;W.on=false;W.keys={};setWalkScene(false);cur.t.copy(W.p);cur.k=.2;cur.el=.7}, 
+ enter(){const f=window.__fk||'A3';useModel(f==='A6'?'ph':f[0]==='B'?'b':'a');size();active=true;paused=false;api.diving=false;Object.assign(base,DEF);hov.az=hov.el=0;st.k=1;st.t.copy(C);cur.az=DEF.az+1.3;cur.el=1.52;cur.k=2.1;cur.t.copy(C)},
+ reset(instant){Object.assign(base,DEF);st.k=1;st.t.copy(C);api.diving=false;paused=false;if(instant){cur.az=base.az;cur.el=base.el;cur.k=1;cur.t.copy(C)}},
+ leave(){active=false},
+ zoomBy(f){zoomTo(st.k*f)},
+ dive(k){api.diving=true;st.t.copy(HP[k]);st.k=.14;base.el=.62;hov.az=hov.el=0;clearTimeout(api._p);api._p=setTimeout(()=>{if(api.diving)paused=true},1700)},
+ undive(){clearTimeout(api._p);paused=false;api.diving=false;base.el=DEF.el;st.k=1;st.t.copy(C)}};
+window.V3=api;size();tick();
+/* The page's security rules block data: URLs, so decode the embedded buffer here and parse it as a binary GLB */
+const MODELS={};
+async function getGLB(key){const res=await fetch('home_'+key+'.json');if(!res.ok)throw new Error('home_'+key+'.json '+res.status);
+ const gj=await res.json();const uri=gj.buffers[0].uri,b64=uri.slice(uri.indexOf(',')+1),bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));delete gj.buffers[0].uri;gj.buffers[0].byteLength=bin.length;
+ const pad=(u,f)=>{const n=(4-u.length%4)%4;const o=new Uint8Array(u.length+n);o.set(u);o.fill(f,u.length);return o};
+ const js=pad(new TextEncoder().encode(JSON.stringify(gj)),32),bn=pad(bin,0),len=12+8+js.length+8+bn.length,glb=new ArrayBuffer(len),dv=new DataView(glb),u8=new Uint8Array(glb);
+ dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,len,true);dv.setUint32(12,js.length,true);dv.setUint32(16,0x4E4F534A,true);u8.set(js,20);
+ dv.setUint32(20+js.length,bn.length,true);dv.setUint32(24+js.length,0x004E4942,true);u8.set(bn,28+js.length);return glb}
+function applyModel(key){const m=MODELS[key];if(model)scene.remove(model);model=m;scene.add(m);wallsObj=['walls','f_OakL'].map(n=>m.getObjectByName(n)).filter(Boolean);if(!W.on)wallsObj.forEach(o=>o.scale.y=.42);
+ bb.setFromObject(m);const sp=bb.getBoundingSphere(new THREE.Sphere());RAD=sp.radius*.72;C.copy(sp.center);C.y=.6;st.t.copy(C);cur.t.copy(C);
+ sun.target.position.set(C.x,0,C.z);shadowPlane.position.set(C.x,-.42,C.z);
+ const sx=bb.max.x-bb.min.x,sz=bb.max.z-bb.min.z;ceil.scale.set(sx/15.2,sz/6.8,1);ceil.position.set(C.x,2.8,C.z);
+ const c=CFG[key];for(const k in c.hp){HP[k].set(c.hp[k][0],.9,c.hp[k][1]);ROOMS[k]=c.rooms[k]}
+ [c.rooms.living.p,c.rooms.bedroom.p,c.rooms.bath.p,c.hp.living].forEach((p,i)=>lamps[i].position.set(p[0],2.5,p[1]));ld.hidden=true}
+function useModel(key){if(curKey===key&&model)return;curKey=key;if(MODELS[key]){applyModel(key);return}if(model){scene.remove(model);model=null}
+ ld.hidden=false;ld.classList.remove('err');ld.textContent='Loading 3D home';
+ getGLB(key).then(glb=>new GLTFLoader().parse(glb,'',g=>{const m=g.scene;
+  m.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;if(!o.geometry.attributes.normal){o.geometry=o.geometry.index?o.geometry.toNonIndexed():o.geometry;o.geometry.computeVertexNormals()}
+   if(n==='PlanFloor'){{const g=o.geometry,p=g.attributes.position;g.computeBoundingBox();const b=g.boundingBox,w=b.max.x-b.min.x,h=b.max.z-b.min.z,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){uv[i*2]=(p.getX(i)-b.min.x)/w;uv[i*2+1]=(p.getZ(i)-b.min.z)/h}g.setAttribute('uv',new THREE.BufferAttribute(uv,2))}const t=new THREE.TextureLoader().load('floor_'+key+'.webp');t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;o.material=new THREE.MeshStandardMaterial({map:t,roughness:.85,metalness:0});o.receiveShadow=true;o.position.y+=.002;return}
+   o.castShadow=o.receiveShadow=true;o.material.envMapIntensity=.7});
+  MODELS[key]=m;if(curKey===key)applyModel(key)},fail)).catch(fail)}
+window.V3ok=true;
+}
+</script>
+
+</body>
+</html>
