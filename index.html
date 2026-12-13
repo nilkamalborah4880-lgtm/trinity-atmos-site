@@ -102,8 +102,8 @@ body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:ab
   <div class="view" id="tower">
     <div class="tw" id="tw"><svg id="sv" viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid slice" aria-label="Trinity Atmos at night: Block B on the left, Block A on the right. Hover or tap a floor."></svg></div>
     <div class="tip" id="tip" role="status">
-      <div class="fl"><small>FLOOR</small><b id="tF">18</b></div>
-      <div><h4 id="tN">Residence A</h4><p id="tS">2 Bed · 2 Bath · 1,450 SF</p><span class="chip" id="tC">AVAILABLE · FROM $1.5M</span><button class="go" id="tGo">VIEW RESIDENCE →</button></div>
+      <div class="fl"><small>FLOOR</small><b id="tF">1</b></div>
+      <div><h4 id="tN">4 BHK · Block A</h4><p id="tS">2 × 4 BHK per floor · private sit-out · 2,025–2,032 sq ft carpet</p><span class="chip" id="tC">AVAILABLE · FROM ₹1 CR</span><button class="go" id="tGo">VIEW RESIDENCE →</button></div>
     </div>
     <div class="fine">Artist’s impression · RERA No. RERAA KM 33 of 2025-2026</div>
     <div class="scrollcue"></div>
@@ -245,8 +245,8 @@ body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:ab
     </div>
     <div class="fx"></div>
     <aside class="panel" aria-live="polite">
-      <small id="pTag">FLOOR 25 · AVAILABLE</small>
-      <h2 id="pName">Residence A</h2>
+      <small id="pTag">BLOCK A · FLOOR 1</small>
+      <h2 id="pName">4 BHK · Block A</h2>
       <div class="stats"><div><b id="pBd">4</b><span>BHK</span></div><div><b id="pBa">2,025</b><span>CARPET SQ FT</span></div><div><b id="pSf">3,378</b><span>SUPER BUILT-UP</span></div></div>
       <div class="price">PRICE<b id="pPr">On request</b></div>
       <p id="pDesc"></p>
@@ -260,7 +260,7 @@ body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:ab
     <div class="rbar">
       <button class="ghost" id="backPlan">BACK TO FLOOR PLAN</button>
       <button class="ghost rv" id="rvBtn" aria-pressed="false" style="display:none">RENDERED VIEW</button>
-      <div class="ttl"><p class="whint" id="wHint">DRAG TO LOOK · SCROLL OR W A S D TO WALK · DOUBLE-CLICK TO GO THERE</p><small id="rTag">FLOOR 25 · RESIDENCE A</small><h3 id="rName">Living &amp; Kitchen</h3></div>
+      <div class="ttl"><p class="whint" id="wHint">DRAG TO LOOK · SCROLL OR W A S D TO WALK · DOUBLE-CLICK TO GO THERE</p><small id="rTag">BLOCK A · FLOOR 1 · 4 BHK</small><h3 id="rName">Living &amp; Kitchen</h3></div>
       <div class="tabs" role="group" aria-label="Rooms">
         <button data-room="living" aria-pressed="true">LIVING &amp; KITCHEN</button>
         <button data-room="bedroom" aria-pressed="false">PRIMARY BEDROOM</button>
@@ -603,7 +603,7 @@ footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
       <h2 class="big">Book a site visit</h2>
       <p class="lead lede1">Visit the site at #24 Basisthapur, Bye Lane-3, Beltola.</p>
       <p class="lead">Floor plans, prices and the payment schedule for any home are sent on request.</p>
-      <dl class="tcon rv"><div><dt>SALES</dt><dd><a href="tel:+916026001000">+91 602 600 1000</a><a href="tel:+916026002000">+91 602 600 2000</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:sales@trinityprojects.in">sales@trinityprojects.in</a></dd></div></dl>
+      <dl class="tcon rv"><div><dt>SALES</dt><dd><a href="tel:+916026003000">+91 602 600 3000</a></dd></div><div><dt>EMAIL</dt><dd><a href="mailto:sales@trinityprojects.in">sales@trinityprojects.in</a></dd></div></dl>
     </div>
     <form id="tourForm" novalidate>
       <label>Name<input id="fName" required autocomplete="name"></label>
@@ -631,7 +631,7 @@ const FLOORS={};for(let f=1;f<=6;f++){const pent=f===6;
  FLOORS['A'+f]={k:'A'+f,f,blk:'A',n:pent?'Penthouse · Block A':'4 BHK · Block A',bd:4,carpet:'2,025–2,032',sbu:f%2?'3,378–3,392':'3,363–3,377',terr:pent,line:pent?'2 penthouses · private terraces 1,247–1,383 sq ft':'2 × 4 BHK per floor · private sit-out'};
  FLOORS['B'+f]={k:'B'+f,f,blk:'B',n:'3 BHK · Block B',bd:3,carpet:'1,129',sbu:'1,843–1,847',terr:false,line:'2 × 3 BHK per floor · balcony + terrace'}}
 FLOORS.APH={k:'APH',f:'PH',blk:'A',n:'Penthouses · Block A',bd:4,carpet:'2,025–2,032',sbu:'3,363–3,377',terr:true,line:'Rooftop · private terraces 1,247–1,383 sq ft'};
-const statusTxt=d=>'PRICE ON REQUEST · ENQUIRE';
+const statusTxt=d=>'AVAILABLE · FROM ₹1 CR';
 
 /* ---------- tower (Blender render + floor bands projected from the camera) ---------- */
 const sv=$('#sv'),IW=1448,IH=1086,FL={"B1":{"x0":0.1229,"x1":0.4075,"y0":0.6685,"y1":0.7228},"A1":{"x0":0.4144,"x1":0.8688,"y0":0.6685,"y1":0.7228},"B2":{"x0":0.1229,"x1":0.4075,"y0":0.6142,"y1":0.6685},"A2":{"x0":0.4144,"x1":0.8688,"y0":0.6142,"y1":0.6685},"B3":{"x0":0.1229,"x1":0.4075,"y0":0.5599,"y1":0.6142},"A3":{"x0":0.4144,"x1":0.8688,"y0":0.5599,"y1":0.6142},"B4":{"x0":0.1229,"x1":0.4075,"y0":0.5046,"y1":0.5599},"A4":{"x0":0.4144,"x1":0.8688,"y0":0.5046,"y1":0.5599},"B5":{"x0":0.1229,"x1":0.4075,"y0":0.4512,"y1":0.5046},"A5":{"x0":0.4144,"x1":0.8688,"y0":0.4512,"y1":0.5046},"B6":{"x0":0.1229,"x1":0.4075,"y0":0.3959,"y1":0.4512},"A6":{"x0":0.4144,"x1":0.8688,"y0":0.3959,"y1":0.4512},"APH":{"x0":0.4144,"x1":0.8688,"y0":0.3361,"y1":0.3959}};
