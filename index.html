@@ -43,7 +43,7 @@ button{cursor:pointer}
 <header class="hdr">
   <a class="logo" href="#top" id="homeLink"><span class="mark">T</span><span class="word">TRINITY ATMOS</span><span class="loc">BYE LANE-3 · BELTOLA · GUWAHATI</span></a>
   <nav class="nav">
-    <a href="#residences">RESIDENCES</a><a href="#plans">PLANS</a><a href="#location">LOCATION</a>
+    <a href="#residences">RESIDENCES</a><a href="#availability">AVAILABILITY</a><a href="#plans">PLANS</a><a href="#location">LOCATION</a>
     <a href="#" id="navPent">PENTHOUSES</a><a href="#gallery">GALLERY</a>
     <a href="#amenities">AMENITIES</a>
     <button class="cta" data-tour>SITE VISIT</button>
@@ -103,12 +103,13 @@ body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:ab
     <div class="tw" id="tw"><svg id="sv" viewBox="0 0 1448 1086" preserveAspectRatio="xMidYMid slice" aria-label="Trinity Atmos at night: Block B on the left, Block A on the right. Hover or tap a floor."></svg></div>
     <div class="tip" id="tip" role="status">
       <div class="fl"><small>FLOOR</small><b id="tF">1</b></div>
-      <div><h4 id="tN">4 BHK · Block A</h4><p id="tS">2 × 4 BHK per floor · private sit-out · 2,025–2,032 sq ft carpet</p><span class="chip" id="tC">AVAILABLE · FROM ₹1 CR</span><button class="go" id="tGo">VIEW RESIDENCE →</button></div>
+      <div><h4 id="tN">4 BHK · Block A</h4><p id="tS">2 × 4 BHK per floor · private sit-out · 2,025–2,032 sq ft carpet</p><span class="chip" id="tC">AVAILABLE · FROM ₹1 CR</span><div class="tav" id="tA"></div><button class="go" id="tGo">VIEW RESIDENCE →</button></div>
     </div>
     <div class="fine">Artist’s impression · RERA No. RERAA KM 33 of 2025-2026</div>
     <div class="scrollcue"></div>
   </div>
   <div class="herot"><small>PREMIUM 3 &amp; 4 BHK HOMES · PENTHOUSES WITH PRIVATE TERRACE</small></div>
+  <div class="avt" id="avtW"><button id="avT" aria-pressed="false">SHOW AVAILABILITY</button><span class="avlg"><em class="s-available"><i></i>Available</em><em class="s-booked"><i></i>Booked</em><em class="s-sold"><i></i>Sold out</em></span></div>
   <div class="mpick" id="mpick" aria-label="Choose a home">
     <div class="seg" role="group" aria-label="Block"><button data-b="B" aria-pressed="false">BLOCK B · 3 BHK</button><button data-b="A" aria-pressed="true">BLOCK A · 4 BHK</button></div>
     <div class="flc" id="flc" role="group" aria-label="Floor"></div>
@@ -405,6 +406,56 @@ h2.big{font:500 clamp(36px,5vw,58px)/1.04 var(--serif);margin:0;text-wrap:balanc
 .aml button:hover b{opacity:1}
 @media(max-width:860px){.amimg img.on{transition:clip-path .65s cubic-bezier(.65,0,.25,1),scale 1s cubic-bezier(.16,.8,.2,1)}.amcap .t>span{animation-duration:.5s;animation-delay:.08s}.aml button::after{transition-duration:.5s}.amx{grid-template-columns:1fr}.amv{top:56px;z-index:3;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding:0}.amimg{aspect-ratio:16/10;max-height:40vh}.amcap{font-size:20px;padding:40px 16px 12px}}
 </style>
+<style>
+:root{--av:#8cc7a1;--bk:#d2ad72;--so:#7a8294}
+.chip.av{border-color:rgba(140,199,161,.65);color:#c6e8d1}.chip.bk{border-color:rgba(210,173,114,.65);color:#eed6aa}.chip.so{color:var(--mute)}
+.tav{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11px;letter-spacing:.03em;color:#c4c8d2}
+.tav em,.avlg em{font-style:normal;white-space:nowrap}
+.tav i,.avlg i,.avk i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c)}
+.s-available{--c:var(--av)}.s-booked{--c:var(--bk)}.s-sold{--c:var(--so)}
+#avl rect{pointer-events:none;stroke-width:1.4}#avl .av{fill:rgba(140,199,161,.2);stroke:rgba(140,199,161,.75)}#avl .bk{fill:rgba(210,173,114,.22);stroke:rgba(210,173,114,.8)}#avl .so{fill:rgba(20,26,40,.5);stroke:rgba(122,130,148,.7)}
+#avl{opacity:0;transition:opacity .5s}#sv.avon #avl{opacity:1}
+.avt{position:absolute;z-index:6;left:max(3vw,16px);bottom:26px;display:flex;align-items:center;gap:16px;transition:opacity .5s}
+.avt button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(10,17,32,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:11px;letter-spacing:.1em;color:#fff}
+.avt button[aria-pressed=true]{background:#f4efe6;color:#0a1120;border-color:#f4efe6}
+.avlg{display:flex;gap:14px;font-size:11px;letter-spacing:.06em;color:#dfe2e8;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .4s;pointer-events:none}
+.avt.on .avlg{opacity:1}
+body.locked .avt{opacity:0;pointer-events:none}
+@media(max-aspect-ratio:4/3){.avt{display:none}}
+.flc button{position:relative}.flc button.av::after,.flc button.bk::after,.flc button.so::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.flc button.av{--c:var(--av)}.flc button.bk{--c:var(--bk)}.flc button.so{--c:var(--so)}
+.mi .tav{margin-top:4px}
+#availability{background:linear-gradient(var(--bg),var(--bg2) 140px,var(--bg2) calc(100% - 140px),var(--bg))}
+.avhd{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.avhd .lead{margin-top:16px}
+.avk{display:flex;gap:10px;flex-wrap:wrap}
+.avk button{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11.5px;letter-spacing:.1em;color:#c4c8d2;transition:border-color .3s,background .3s}
+.avk button b{font:500 30px/1 var(--serif);letter-spacing:0;color:var(--ink)}
+.avk button:hover{border-color:rgba(236,230,218,.45)}.avk button[aria-pressed=true]{border-color:var(--c);background:rgba(255,255,255,.07)}
+.avg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:42px}
+.avb h3{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font:500 24px var(--serif)}.avb h3 small{font:400 12px var(--sans);letter-spacing:.1em;color:var(--mute)}
+.avr{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.avr .fln{align-self:center;font:500 20px/1.1 var(--serif);color:#c4c8d2}.avr .fln small{display:block;font:400 10px var(--sans);letter-spacing:.1em;color:var(--mute)}
+.avu{position:relative;text-align:left;padding:11px 12px 11px 16px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s,opacity .35s}
+.avu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.avu b{display:block;font:500 17px/1.2 var(--serif)}.avu span{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.1em;color:var(--c)}
+.avu.s-sold b{color:var(--mute)}
+.avu:hover{border-color:var(--c);background:rgba(255,255,255,.07)}
+.avg[data-f] .avu{opacity:.22}.avg[data-f=available] .avu.s-available,.avg[data-f=booked] .avu.s-booked,.avg[data-f=sold] .avu.s-sold{opacity:1}
+.avnote{margin:24px 0 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:760px){.avg{grid-template-columns:1fr}.avr{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr)}.avk{width:100%}.avk button{flex:1;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}}
+</style>
+<section class="band" id="availability">
+  <div class="wrap">
+    <div class="avhd">
+      <div><h2 class="big">Live availability</h2><p class="lead">Every flat in both blocks, as it stands today. Tap a flat to see its floor on the building.</p></div>
+      <div class="avk" id="avK" role="group" aria-label="Show flats by status"></div>
+    </div>
+    <div class="avg" id="avG"></div>
+    <p class="avnote" id="avN"></p>
+  </div>
+</section>
+
 <section class="band" id="amenities">
   <div class="wrap amx">
     <div class="amv rv"><div class="amimg" id="amimg"></div></div>
@@ -620,6 +671,7 @@ footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
 <a class="waf" id="waf" target="_blank" rel="noopener" href="https://wa.me/916026001000" aria-label="Chat with Trinity Projects on WhatsApp"><span class="wi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></span><span class="wl">WHATSAPP</span></a>
 <footer><span>Trinity Atmos · #24 Basisthapur, Bye Lane-3, PO Beltola, Guwahati-781028<br>Developer: Trinity Projects · Architects: Simplex Architectures · RERA No. RERAA KM 33 of 2025-2026</span><span style="max-width:60ch">Concept website built from the project brochure. Images are artist’s impressions; the 3D interior is indicative. Areas and details are tentative and subject to change by the developer.</span></footer>
 
+<script src="availability.js"></script>
 <script>
 {
 
@@ -631,7 +683,13 @@ const FLOORS={};for(let f=1;f<=6;f++){const pent=f===6;
  FLOORS['A'+f]={k:'A'+f,f,blk:'A',n:pent?'Penthouse · Block A':'4 BHK · Block A',bd:4,carpet:'2,025–2,032',sbu:f%2?'3,378–3,392':'3,363–3,377',terr:pent,line:pent?'2 penthouses · private terraces 1,247–1,383 sq ft':'2 × 4 BHK per floor · private sit-out'};
  FLOORS['B'+f]={k:'B'+f,f,blk:'B',n:'3 BHK · Block B',bd:3,carpet:'1,129',sbu:'1,843–1,847',terr:false,line:'2 × 3 BHK per floor · balcony + terrace'}}
 FLOORS.APH={k:'APH',f:'PH',blk:'A',n:'Penthouses · Block A',bd:4,carpet:'2,025–2,032',sbu:'3,363–3,377',terr:true,line:'Rooftop · private terraces 1,247–1,383 sq ft'};
-const statusTxt=d=>'AVAILABLE · FROM ₹1 CR';
+const AVD=window.TA_AVAIL||{},AV=AVD.flats||{},ST={available:'Available',booked:'Booked',sold:'Sold out'};
+const flatsOf=k=>{const q=k==='APH'?'A6':k;return[q[0]+'-'+q.slice(1)+'01',q[0]+'-'+q.slice(1)+'02']};
+const stOf=u=>ST[AV[u]]?AV[u]:'available';
+const avSum=k=>{const s=flatsOf(k).map(stOf);return{n:s.length,a:s.filter(x=>x==='available').length,b:s.filter(x=>x==='booked').length}};
+const statusTxt=d=>{const c=avSum(d.k);return c.a?`${c.a} OF ${c.n} AVAILABLE · FROM ₹1 CR`:c.b?'NONE AVAILABLE · JOIN WAITLIST':'SOLD OUT'};
+const statusCls=d=>{const c=avSum(d.k);return c.a?'av':c.b?'bk':'so'};
+const flatHTML=k=>flatsOf(k).map(u=>`<em class="s-${stOf(u)}"><i></i>${u} ${ST[stOf(u)]}</em>`).join('');
 
 /* ---------- tower (Blender render + floor bands projected from the camera) ---------- */
 const sv=$('#sv'),IW=1448,IH=1086,FL={"B1":{"x0":0.1229,"x1":0.4075,"y0":0.6685,"y1":0.7228},"A1":{"x0":0.4144,"x1":0.8688,"y0":0.6685,"y1":0.7228},"B2":{"x0":0.1229,"x1":0.4075,"y0":0.6142,"y1":0.6685},"A2":{"x0":0.4144,"x1":0.8688,"y0":0.6142,"y1":0.6685},"B3":{"x0":0.1229,"x1":0.4075,"y0":0.5599,"y1":0.6142},"A3":{"x0":0.4144,"x1":0.8688,"y0":0.5599,"y1":0.6142},"B4":{"x0":0.1229,"x1":0.4075,"y0":0.5046,"y1":0.5599},"A4":{"x0":0.4144,"x1":0.8688,"y0":0.5046,"y1":0.5599},"B5":{"x0":0.1229,"x1":0.4075,"y0":0.4512,"y1":0.5046},"A5":{"x0":0.4144,"x1":0.8688,"y0":0.4512,"y1":0.5046},"B6":{"x0":0.1229,"x1":0.4075,"y0":0.3959,"y1":0.4512},"A6":{"x0":0.4144,"x1":0.8688,"y0":0.3959,"y1":0.4512},"APH":{"x0":0.4144,"x1":0.8688,"y0":0.3361,"y1":0.3959}};
@@ -641,7 +699,7 @@ sv.innerHTML=`<defs><radialGradient id="dot"><stop offset="0" stop-color="#f4dca
 <image href="hero2.webp" width="${IW}" height="${IH}"/>
 <rect id="hl" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="1.6" opacity="0"/>
 <line id="lead" stroke="rgba(255,255,255,.75)" stroke-width="1.2" opacity="0"/>
-<circle id="gd" r="13" fill="url(#dot)" opacity="0"/>${hits}`;
+<circle id="gd" r="13" fill="url(#dot)" opacity="0"/><g id="avl">${Object.keys(FL).map(f=>{const b=B(f);return`<rect class="${statusCls(FLOORS[f])}" x="${b.x+2}" y="${b.y+2}" width="${b.w-4}" height="${b.h-4}"/>`}).join('')}</g>${hits}`;
 const tip=$('#tip'),hl=$('#hl'),gd=$('#gd'),lead=$('#lead');let cur=null;
 const toSvg=(cx,cy)=>{const p=sv.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(sv.getScreenCTM().inverse())};
 const toScr=(x,y)=>{const p=sv.createSVGPoint();p.x=x;p.y=y;const r=p.matrixTransform(sv.getScreenCTM()),b=$('#tower').getBoundingClientRect();return{x:r.x-b.left,y:r.y-b.top}};
@@ -649,7 +707,7 @@ function showFloor(f,cx){const d=FLOORS[f],b=B(f);cur=f;const mid=b.y+b.h/2;
  [['x',b.x],['y',b.y],['width',b.w],['height',b.h],['opacity',1]].forEach(([k,v])=>hl.setAttribute(k,v));
  const x=Math.max(b.x+16,Math.min(b.x+b.w-16,cx??b.x+b.w*.6));gd.setAttribute('cx',x);gd.setAttribute('cy',mid);gd.setAttribute('opacity',1);
  const flip=toScr(b.x+b.w+80,0).x>innerWidth-330;const tx=flip?b.x-80:b.x+b.w+80;tip.classList.toggle('lft',flip);lead.setAttribute('x1',flip?x-13:x+13);lead.setAttribute('x2',tx);lead.setAttribute('y1',mid);lead.setAttribute('y2',mid);lead.setAttribute('opacity',1);
- $('#tF').textContent=d.f;$('#tF').previousElementSibling.textContent=d.f==='PH'?'ROOF':'FLOOR';$('#tN').textContent=d.n;$('#tS').textContent=`${d.line} · ${d.carpet} sq ft carpet`;const c=$('#tC');c.textContent=statusTxt(d);c.className='chip';
+ $('#tF').textContent=d.f;$('#tF').previousElementSibling.textContent=d.f==='PH'?'ROOF':'FLOOR';$('#tN').textContent=d.n;$('#tS').textContent=`${d.line} · ${d.carpet} sq ft carpet`;const c=$('#tC');c.textContent=statusTxt(d);c.className='chip '+statusCls(d);$('#tA').innerHTML=flatHTML(d.k);
  syncPick(f);const p=toScr(tx,mid);tip.style.left=p.x+'px';tip.style.top=p.y+'px';tip.classList.add('show')}
 function hideFloor(){cur=null;[hl,gd,lead].forEach(e=>e.setAttribute('opacity',0));tip.classList.remove('show')}
 const coarse=matchMedia('(pointer:coarse)').matches;
@@ -663,14 +721,31 @@ const flc=$('#flc');flc.innerHTML=[1,2,3,4,5,6,'PH'].map(f=>`<button data-mf="${
 function panTo(k,smooth){if(!MOB.matches)return;const r=FL[k+'1'],tw=$('#tw');TWR.scrollTo({left:(r.x0+r.x1)/2*tw.clientWidth-TWR.clientWidth/2,behavior:smooth?'smooth':'instant'})}
 function syncPick(k){mb=k[0];mf=k.slice(1);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===mb));
  flc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mf===mf));const d=FLOORS[k];
- $('#mInfo').innerHTML=`<b>${d.f==='PH'?'Rooftop':'Floor '+d.f} · ${d.n}</b>${d.line} · ${d.carpet} sq ft carpet`;$('#mGo').disabled=false}
+ $('#mInfo').innerHTML=`<b>${d.f==='PH'?'Rooftop':'Floor '+d.f} · ${d.n}</b>${d.line} · ${d.carpet} sq ft carpet<span class="tav">${flatHTML(k)}</span>`;$('#mGo').disabled=false;paintFlc()}
 function pickBlock(b,smooth,nopan){mb=b;mf=null;const ph=flc.querySelector('[data-mf="PH"]');ph.disabled=b==='B';document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b));flc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));
- $('#mInfo').innerHTML=`<b>Block ${b} · ${b==='A'?'4 BHK & penthouses':'3 BHK'}</b>Tap a floor number or a floor on the building`;$('#mGo').disabled=true;hideFloor();if(!nopan)panTo(b,smooth)}
+ $('#mInfo').innerHTML=`<b>Block ${b} · ${b==='A'?'4 BHK & penthouses':'3 BHK'}</b>Tap a floor number or a floor on the building`;$('#mGo').disabled=true;hideFloor();paintFlc();if(!nopan)panTo(b,smooth)}
+function paintFlc(){flc.querySelectorAll('button').forEach(x=>{x.classList.remove('av','bk','so');const k=mb+x.dataset.mf;if(FLOORS[k==='BPH'?'':k])x.classList.add(statusCls(FLOORS[k]))})}
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('[data-b]');if(b)pickBlock(b.dataset.b,true)};
 flc.onclick=e=>{const b=e.target.closest('[data-mf]');if(!b)return;const k=mb+b.dataset.mf;panTo(mb,true);showFloor(k)};
 $('#mGo').onclick=()=>{if(mf)openFloor(mb+mf)};
 let st0;TWR.addEventListener('scroll',()=>{clearTimeout(st0);st0=setTimeout(()=>{if(!MOB.matches||mode!=='tower')return;const tw=$('#tw'),c=(TWR.scrollLeft+TWR.clientWidth/2)/tw.clientWidth,nb=c<.41?'B':'A';if(nb!==mb){mb=nb;mf=null;pickBlock(nb,false,true)}},140)},{passive:true});
 requestAnimationFrame(()=>{if(MOB.matches)pickBlock('A',false)});
+/* ---------- live availability (data: availability.js) ---------- */
+{const avT=$('#avT'),avW=$('#avtW'),G=$('#avG'),K=$('#avK');
+ const setTint=on=>{sv.classList.toggle('avon',on);avW.classList.toggle('on',on);avT.setAttribute('aria-pressed',on);avT.textContent=on?'HIDE AVAILABILITY':'SHOW AVAILABILITY'};
+ avT.onclick=()=>setTint(!sv.classList.contains('avon'));
+ const all=[];['A','B'].forEach(b=>{for(let f=1;f<=6;f++)all.push(...flatsOf(b+f))});
+ const cnt={available:0,booked:0,sold:0};all.forEach(u=>cnt[stOf(u)]++);
+ K.innerHTML=Object.keys(ST).map(s=>`<button class="s-${s}" data-s="${s}" aria-pressed="false"><b>${cnt[s]}</b><span><i></i>${ST[s].toUpperCase()}</span></button>`).join('');
+ K.onclick=e=>{const t=e.target.closest('[data-s]');if(!t)return;const on=G.dataset.f!==t.dataset.s;if(on)G.dataset.f=t.dataset.s;else delete G.dataset.f;K.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',on&&x===t))};
+ const blk=b=>`<div class="avb"><h3>Block ${b}<small>${b==='A'?'4 BHK · PENTHOUSES ON 6':'3 BHK'}</small></h3>${[6,5,4,3,2,1].map(f=>`<div class="avr"><div class="fln">${f}<small>${b==='A'&&f===6?'PENTHOUSE':'FLOOR'}</small></div>${flatsOf(b+f).map((u,i)=>`<button class="avu s-${stOf(u)}" data-k="${b+f}" aria-label="Flat ${u}, ${ST[stOf(u)]}. Show on the building"><b>${u}</b><span>${ST[stOf(u)].toUpperCase()} · FLAT ${'AB'[i]}</span></button>`).join('')}</div>`).join('')}</div>`;
+ G.innerHTML=blk('B')+blk('A');
+ const dt=AVD.updated?new Date(AVD.updated+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+ $('#avN').textContent=`${all.length} homes · ${cnt.available} available${dt?' · updated '+dt:''}${AVD.sample?' · sample statuses for this demo':''}`;
+ const atTop=cb=>{scrollTo({top:0,behavior:'smooth'});const t0=performance.now();const w=()=>{if(scrollY<4||performance.now()-t0>2500){setTimeout(cb,120);return}requestAnimationFrame(w)};requestAnimationFrame(w)};
+ G.onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;
+  const go=()=>{if(MOB.matches){pickBlock(k[0],false,true);panTo(k[0],false)}else setTint(true);showFloor(k)};
+  if(mode!=='tower'){backTower();setTimeout(()=>atTop(go),800)}else atTop(go)}}
 
 /* ---------- residence: live 3D model (exported from Blender) + room renders ---------- */
 const planV=$('#plan'),NAMES={living:'Living & Kitchen',bedroom:'Primary Bedroom',bath:'Primary Bath'};
