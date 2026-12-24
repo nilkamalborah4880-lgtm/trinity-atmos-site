@@ -109,7 +109,7 @@ body.locked .herot{opacity:0}.herot{z-index:4;transition:opacity .5s;position:ab
     <div class="scrollcue"></div>
   </div>
   <div class="herot"><small>PREMIUM 3 &amp; 4 BHK HOMES · PENTHOUSES WITH PRIVATE TERRACE</small></div>
-  <div class="avt" id="avtW"><button id="avT" aria-pressed="false">SHOW AVAILABILITY</button><span class="avlg"><em class="s-available"><i></i>Available</em><em class="s-booked"><i></i>Booked</em><em class="s-sold"><i></i>Sold out</em></span></div>
+  <div class="avt" id="avtW"><div class="avm"><small><i class="ldot"></i>LIVE AVAILABILITY</small><b id="avMt"></b><span class="avmb" id="avMb"></span></div><button id="avT" aria-pressed="false">SHOW AVAILABILITY</button><span class="avlg"><em class="s-available"><i></i>Available</em><em class="s-booked"><i></i>Booked</em><em class="s-sold"><i></i>Sold out</em></span></div>
   <div class="mpick" id="mpick" aria-label="Choose a home">
     <div class="seg" role="group" aria-label="Block"><button data-b="B" aria-pressed="false">BLOCK B · 3 BHK</button><button data-b="A" aria-pressed="true">BLOCK A · 4 BHK</button></div>
     <div class="flc" id="flc" role="group" aria-label="Floor"></div>
@@ -316,6 +316,38 @@ h2.big{font:500 clamp(36px,5vw,58px)/1.04 var(--serif);margin:0;text-wrap:balanc
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.w>span{transform:none}.rv{opacity:1;transform:none}.ph{clip-path:none}}
 </style>
+<style>
+.ldot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--av);margin-right:9px;vertical-align:1px;box-shadow:0 0 0 0 rgba(140,199,161,.6);animation:lpulse 2s ease-out infinite}
+@keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(140,199,161,.55)}70%{box-shadow:0 0 0 8px rgba(140,199,161,0)}100%{box-shadow:0 0 0 0 rgba(140,199,161,0)}}
+.lvl{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;color:#c6e8d1}
+.avt{flex-wrap:wrap;max-width:min(560px,60vw)}
+.avm{display:grid;gap:5px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(10,17,32,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.avm small{font-size:10.5px;letter-spacing:.14em;color:#c6e8d1}.avm b{font:500 17px/1.2 var(--serif);color:#fff}
+.avmb,.sxbar{display:flex;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.08)}
+.avmb{width:200px;height:5px}.avmb i,.sxbar i{display:block;height:100%;width:0;background:var(--c);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.avmb i+i,.sxbar i+i{box-shadow:-1px 0 0 rgba(10,17,32,.9)}
+.salesx{padding:clamp(34px,5vw,64px) max(5vw,16px);border-bottom:1px solid var(--line);background:linear-gradient(var(--bg),var(--bg2))}
+.sxw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) auto;gap:clamp(22px,4vw,64px);align-items:center}
+.sxl small{display:block;font-size:11.5px;letter-spacing:.14em;color:#c6e8d1;margin-bottom:10px}
+.sxl b{display:block;font:400 clamp(38px,4.6vw,60px)/1 var(--serif);letter-spacing:-.02em}
+.sxl b em{font-style:normal;color:var(--gold)}
+.sxl p{margin:8px 0 0;font-size:15px;color:#c4c8d2}
+.sxbar{height:14px}
+.sxk{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:13px;color:#c4c8d2}
+.sxk span{white-space:nowrap}.sxk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);vertical-align:0}
+.sxk b{font:500 19px var(--serif);color:var(--ink);margin-right:4px}
+.sxn{margin:10px 0 0;font-size:11.5px;color:var(--mute)}
+.sxgo{justify-self:end;padding:14px 20px;border:1px solid rgba(236,230,218,.35);color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.12em;transition:background .3s,color .3s}
+.sxgo:hover{background:#f4efe6;color:#0a1120}
+@media(max-width:860px){.sxw{grid-template-columns:1fr;gap:20px}.sxgo{justify-self:stretch;text-align:center}}
+</style>
+<section class="salesx" id="sales" aria-label="Live availability summary">
+  <div class="wrap sxw">
+    <div class="sxl rv"><small><i class="ldot"></i>LIVE AVAILABILITY</small><b><em id="sxA">0</em> of <span id="sxT">24</span> homes</b><p>still available at Trinity Atmos</p></div>
+    <div class="sxr rv"><div class="sxbar" id="sxBar" role="img"></div><div class="sxk" id="sxK"></div><p class="sxn" id="sxN"></p></div>
+    <a class="sxgo rv" href="#availability">SEE EVERY FLAT →</a>
+  </div>
+</section>
 <section class="band introx">
   <div class="wrap">
    <div>
@@ -448,7 +480,7 @@ body.locked .avt{opacity:0;pointer-events:none}
 <section class="band" id="availability">
   <div class="wrap">
     <div class="avhd">
-      <div><h2 class="big">Live availability</h2><p class="lead">Every flat in both blocks, as it stands today. Tap a flat to see its floor on the building.</p></div>
+      <div><p class="lvl"><i class="ldot"></i>LIVE · UPDATED BY THE SALES TEAM</p><h2 class="big">Live availability</h2><p class="lead">Every flat in both blocks, as it stands today. Tap a flat to see its floor on the building.</p></div>
       <div class="avk" id="avK" role="group" aria-label="Show flats by status"></div>
     </div>
     <div class="avg" id="avG"></div>
@@ -742,6 +774,14 @@ requestAnimationFrame(()=>{if(MOB.matches)pickBlock('A',false)});
  G.innerHTML=blk('B')+blk('A');
  const dt=AVD.updated?new Date(AVD.updated+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
  $('#avN').textContent=`${all.length} homes · ${cnt.available} available${dt?' · updated '+dt:''}${AVD.sample?' · sample statuses for this demo':''}`;
+ {const ord=['sold','booked','available'],pct=x=>Math.round(cnt[x]/all.length*100),bars=ord.map(x=>`<i class="s-${x}" data-w="${(cnt[x]/all.length*100).toFixed(2)}"></i>`).join('');
+  $('#sxBar').innerHTML=bars;$('#avMb').innerHTML=bars;$('#sxBar').setAttribute('aria-label',`${cnt.sold} sold, ${cnt.booked} booked, ${cnt.available} available`);
+  $('#sxA').textContent=cnt.available;$('#sxT').textContent=all.length;$('#avMt').textContent=`${cnt.available} of ${all.length} homes available`;
+  $('#sxK').innerHTML=ord.map(x=>`<span class="s-${x}"><i></i><b>${cnt[x]}</b>${ST[x].toLowerCase()} · ${pct(x)}%</span>`).join('');
+  $('#sxN').textContent=AVD.sample?'Sample statuses for this demo'+(dt?' · updated '+dt:''):(dt?'Updated '+dt:'');
+  const fill=el=>el.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
+  requestAnimationFrame(()=>setTimeout(()=>fill($('#avMb')),900));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fill($('#sxBar'));so.disconnect()}}),{threshold:.3});so.observe($('#sxBar'))}
  const atTop=cb=>{scrollTo({top:0,behavior:'smooth'});const t0=performance.now();const w=()=>{if(scrollY<4||performance.now()-t0>2500){setTimeout(cb,120);return}requestAnimationFrame(w)};requestAnimationFrame(w)};
  G.onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;
   const go=()=>{if(MOB.matches){pickBlock(k[0],false,true);panTo(k[0],false)}else setTint(true);showFloor(k)};
